@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Calculate a Loan Payment (Formula + Examples) | InsuranceTutor</title>
+<meta name="description" content="Learn how to calculate a monthly loan payment step by step. Includes the amortization formula, a worked example, Excel PMT function and how loan term changes total interest.">
+<link rel="canonical" href="https://insurancetutor.store/blog/how-to-calculate-loan-payment.html">
+<meta property="og:title" content="How to Calculate a Loan Payment (Formula + Examples)">
+<meta property="og:url" content="https://insurancetutor.store/blog/how-to-calculate-loan-payment.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="InsuranceTutor">
+<meta name="robots" content="index, follow">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article",
+"headline":"How to Calculate a Loan Payment (Formula + Examples)",
+"datePublished":"2025-01-15","dateModified":"2025-01-15",
+"author":{"@type":"Organization","name":"InsuranceTutor"},
+"publisher":{"@type":"Organization","name":"InsuranceTutor"},
+"mainEntityOfPage":"https://insurancetutor.store/blog/how-to-calculate-loan-payment.html"}
+</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230f766e'/><text x='50' y='68' font-size='55' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>%</text></svg>">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6792830044069567" crossorigin="anonymous"></script>
+<style>
+/* TEMPEL CSS ARTIKEL DI SINI */
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="/" class="logo"><span class="logo-icon">%</span> Insurance<b>Tutor</b></a>
+    <nav class="nav">
+      <a href="/#calculators">Calculators</a>
+      <a href="/blog/">Blog</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+<article class="post">
+
+  <p class="breadcrumb"><a href="/">Home</a> › <a href="/blog/">Blog</a> › How to Calculate a Loan Payment</p>
+  <h1>How to Calculate a Loan Payment (Formula + Examples)</h1>
+  <p class="meta">By InsuranceTutor Team · Updated <time datetime="2025-01-15">January 15, 2025</time> · 8 min read</p>
+
+  <p class="lead">Knowing how your monthly loan payment is calculated helps you check a lender's numbers, compare offers and plan your budget. This guide walks you through the standard formula step by step, then shows faster methods using a spreadsheet or calculator.</p>
+
+  <nav class="toc">
+    <b>Table of Contents</b>
+    <ol>
+      <li><a href="#formula">The loan payment formula</a></li>
+      <li><a href="#step">Step-by-step example</a></li>
+      <li><a href="#breakdown">Where your payment goes</a></li>
+      <li><a href="#term">How the loan term changes total cost</a></li>
+      <li><a href="#excel">Using Excel or Google Sheets</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="formula">1. The Loan Payment Formula</h2>
+  <p>Most bank loans, car loans and mortgages use an <b>amortizing</b> structure: you pay the same amount every month, and each payment covers that month's interest plus part of the principal.</p>
+  <div class="formula-box">M = P × i ÷ (1 − (1 + i)^−n)</div>
+  <ul>
+    <li><b>M</b> = monthly payment</li>
+    <li><b>P</b> = loan amount (principal)</li>
+    <li><b>i</b> = monthly interest rate = annual rate ÷ 12</li>
+    <li><b>n</b> = total number of monthly payments</li>
+  </ul>
+  <div class="tip">💡 If the interest rate is 0%, the formula does not apply. Simply divide: M = P ÷ n.</div>
+
+  <h2 id="step">2. Step-by-Step Example</h2>
+  <div class="example">
+    <b>Loan:</b> $20,000 · <b>Rate:</b> 7% per year · <b>Term:</b> 5 years
+  </div>
+  <ol>
+    <li><b>Monthly rate:</b> i = 0.07 ÷ 12 = 0.0058333</li>
+    <li><b>Number of payments:</b> n = 5 × 12 = 60</li>
+    <li><b>Compute (1 + i)^−n:</b> (1.0058333)^−60 ≈ 0.70541</li>
+    <li><b>Denominator:</b> 1 − 0.70541 = 0.29459</li>
+    <li><b>Numerator:</b> P × i = 20,000 × 0.0058333 = 116.67</li>
+    <li><b>Monthly payment:</b> 116.67 ÷ 0.29459 ≈ <b>$396.02</b></li>
+  </ol>
+  <p>Over 60 months you pay $396.02 × 60 = <b>$23,761.20</b>, so the total interest is about <b>$3,761</b>.</p>
+
+  <h2 id="breakdown">3. Where Your Payment Goes</h2>
+  <p>Each month, interest is calculated on the remaining balance. Whatever is left of the payment reduces the principal.</p>
+  <div class="formula-box">Interest this month = Balance × i<br>Principal this month = M − Interest<br>New balance = Balance − Principal</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Month</th><th>Payment</th><th>Interest</th><th>Principal</th><th>Balance</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>$396.02</td><td>$116.67</td><td>$279.35</td><td>$19,720.65</td></tr>
+        <tr><td>2</td><td>$396.02</td><td>$115.04</td><td>$280.98</td><td>$19,439.67</td></tr>
+        <tr><td>3</td><td>$396.02</td><td>$113.40</td><td>$282.62</td><td>$19,157.05</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Early payments contain more interest. As the balance falls, more of each payment goes to principal. This table is called an <b>amortization schedule</b>.</p>
+
+  <h2 id="term">4. How the Loan Term Changes Total Cost</h2>
+  <p>Same loan ($20,000 at 7%) with different terms:</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Term</th><th>Monthly payment</th><th>Total repaid</th><th>Total interest</th></tr></thead>
+      <tbody>
+        <tr><td>3 years</td><td>$617.54</td><td>$22,231.44</td><td>$2,231.44</td></tr>
+        <tr><td>5 years</td><td>$396.02</td><td>$23,761.20</td><td>$3,761.20</td></tr>
+        <tr><td>7 years</td><td>$301.85</td><td>$25,355.40</td><td>$5,355.40</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>A longer term lowers the monthly payment but <b>more than doubles</b> the interest compared with 3 years. Choose the shortest term whose payment fits comfortably in your budget.</p>
+  <div class="warn">⚠️ Lenders sometimes offer a very long term to make the monthly payment look small. Always check the <b>total repaid</b>.</div>
+
+  <h2 id="excel">5. Using Excel or Google Sheets</h2>
+  <p>You do not have to do the math by hand. Spreadsheets have a built-in function:</p>
+  <div class="formula-box">=PMT(7%/12, 60, -20000)</div>
+  <p>The result is <b>396.02</b>. The loan amount is entered as a negative number so the payment shows as positive.</p>
+  <p>Other useful functions:</p>
+  <ul>
+    <li><b>=IPMT(rate, period, n, -P)</b> for the interest part of a specific month</li>
+    <li><b>=PPMT(rate, period, n, -P)</b> for the principal part of a specific month</li>
+    <li><b>=RATE(n, -M, P)*12</b> to find the annual rate from a known payment</li>
+  </ul>
+
+  <div class="cta">
+    <h3>Skip the Math</h3>
+    <p>Use our free loan calculator to get your monthly payment and total interest instantly.</p>
+    <a class="btn" href="/#calculators">Open the Calculator</a>
+  </div>
+
+  <h2 id="faq">FAQ</h2>
+  <h3>Why is my bank's payment slightly different?</h3>
+  <p>Banks may round differently, use daily interest, or include fees and insurance in the payment.</p>
+  <h3>Does this formula work for flat-rate loans?</h3>
+  <p>No. Flat-rate loans use a simpler formula. See our guide on <a href="/blog/flat-vs-effective-interest-rate.html">flat vs effective interest rates</a>.</p>
+  <h3>Does paying extra each month help?</h3>
+  <p>Yes. Extra payments reduce the principal directly, which lowers future interest and shortens the loan, provided there is no prepayment penalty.</p>
+
+  <div class="related">
+    <b>Related articles</b>
+    <a href="/blog/flat-vs-effective-interest-rate.html">Flat vs Effective Interest Rate: Which Loan Is Really Cheaper?</a>
+    <a href="/blog/apr-vs-apy-explained.html">APR vs APY: What's the Difference and Why It Matters</a>
+  </div>
+
+  <p class="disclaimer">This article is for educational purposes only and is not financial advice. Figures are rounded. Always confirm the final terms with your lender.</p>
+
+</article>
+</main>
+
+<footer class="site-footer">
+  <p>
+    <a href="/about.html">About</a>
+    <a href="/contact.html">Contact</a>
+    <a href="/privacy-policy.html">Privacy Policy</a>
+    <a href="/terms.html">Terms</a>
+  </p>
+  <p>© <span id="year"></span> InsuranceTutor. All rights reserved.</p>
+</footer>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
