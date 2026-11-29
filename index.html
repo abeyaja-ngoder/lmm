@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interest Formula Calculator – Simple, Compound, Loan, Deposit & APY | InsuranceTutor</title>
+  <meta name="description" content="Free interest formula calculators with step-by-step formulas: simple interest, compound interest, loan simulation (flat vs effective vs annuity), time deposit and APR to APY converter.">
+  <link rel="canonical" href="https://insurancetutor.store/">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230f766e'/><text x='50' y='68' font-size='55' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>%</text></svg>">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Interest Formula Calculator | InsuranceTutor">
+  <meta property="og:description" content="Calculate simple, compound and loan interest instantly. Learn every interest formula with worked examples.">
+  <meta property="og:url" content="https://insurancetutor.store/">
+  <meta property="og:site_name" content="InsuranceTutor">
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Google AdSense (Auto Ads) -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6792830044069567" crossorigin="anonymous"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "InsuranceTutor Interest Formula Calculator",
+    "url": "https://insurancetutor.store/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type":"Question","name":"What is the formula for simple interest?","acceptedAnswer":{"@type":"Answer","text":"Simple interest is I = P × r × t, where P is the principal, r is the annual rate in decimal form and t is the time in years."}},
+      {"@type":"Question","name":"What is the compound interest formula?","acceptedAnswer":{"@type":"Answer","text":"A = P(1 + r/n)^(nt), where n is the number of compounding periods per year and t is the number of years."}},
+      {"@type":"Question","name":"Is a flat interest rate cheaper than an effective rate?","acceptedAnswer":{"@type":"Answer","text":"No. A flat rate charges interest on the original loan amount for the whole term, so a 10% flat rate costs much more than a 10% effective (reducing balance) rate. A 10% flat rate over 36 months is roughly equal to an 18% effective annual rate."}},
+      {"@type":"Question","name":"How do I convert APR to APY?","acceptedAnswer":{"@type":"Answer","text":"APY = (1 + APR/n)^n − 1, where n is the number of compounding periods per year."}},
+      {"@type":"Question","name":"What is the Rule of 72?","acceptedAnswer":{"@type":"Answer","text":"Divide 72 by the annual interest rate in percent to estimate how many years it takes for money to double. At 8%, money doubles in about 9 years."}},
+      {"@type":"Question","name":"Is this calculator free and private?","acceptedAnswer":{"@type":"Answer","text":"Yes. All calculations run inside your browser. No numbers you enter are sent to or stored on our server."}}
+    ]
+  }
+  </script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="/" class="logo"><span class="logo-icon">%</span> Insurance<b>Tutor</b></a>
+    <nav class="nav" id="nav">
+      <a href="#calculators">Calculators</a>
+      <a href="#benefits">Benefits</a>
+      <a href="#solutions">Solutions</a>
+      <a href="#formulas">Formulas</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <select id="currency" class="currency" aria-label="Currency">
+      <option value="USD">USD $</option>
+      <option value="EUR">EUR €</option>
+      <option value="GBP">GBP £</option>
+      <option value="IDR">IDR Rp</option>
+      <option value="INR">INR ₹</option>
+      <option value="AUD">AUD A$</option>
+      <option value="CAD">CAD C$</option>
+      <option value="PHP">PHP ₱</option>
+      <option value="MYR">MYR RM</option>
+      <option value="SGD">SGD S$</option>
+    </select>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <span class="badge">100% Free • No Sign-up • Private – Runs in Your Browser</span>
+      <h1>Interest Formula Calculator</h1>
+      <p>Calculate <strong>simple interest</strong>, <strong>compound interest</strong>, <strong>loan installments</strong>,
+        <strong>time deposit returns</strong> and <strong>APR ↔ APY</strong> in seconds.
+        Every result shows the exact formula, so you understand the math behind your money.</p>
+      <a href="#calculators" class="btn btn-light">Start Calculating ↓</a>
+    </div>
+  </section>
+
+  <!-- CALCULATORS -->
+  <section id="calculators" class="container section">
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="simple">Simple Interest</button>
+      <button class="tab-btn" data-tab="compound">Compound Interest</button>
+      <button class="tab-btn" data-tab="loan">Loan Simulation</button>
+      <button class="tab-btn" data-tab="deposit">Time Deposit</button>
+      <button class="tab-btn" data-tab="rate">APR ↔ APY</button>
+    </div>
+
+    <!-- SIMPLE -->
+    <div class="tab-panel active" id="simple">
+      <div class="card grid-2">
+        <form id="f-simple" class="calc-form">
+          <h2>Simple Interest Calculator</h2>
+          <p class="muted">Formula: <code>I = P × r × t</code></p>
+          <label>Principal (P)<input type="number" id="si-p" value="10000" min="0" step="any"></label>
+          <label>Annual Interest Rate (%)<input type="number" id="si-r" value="5" min="0" step="any"></label>
+          <div class="row">
+            <label>Time (t)<input type="number" id="si-t" value="3" min="0" step="any"></label>
+            <label>Unit
+              <select id="si-unit">
+                <option value="years">Years</option>
+                <option value="months">Months</option>
+                <option value="days">Days</option>
+              </select>
+            </label>
+          </div>
+          <button type="submit" class="btn">Calculate</button>
+        </form>
+        <div class="result" id="r-simple"></div>
+      </div>
+    </div>
+
+    <!-- COMPOUND -->
+    <div class="tab-panel" id="compound">
+      <div class="card grid-2">
+        <form id="f-compound" class="calc-form">
+          <h2>Compound Interest Calculator</h2>
+          <p class="muted">Formula: <code>A = P(1 + r/n)<sup>nt</sup></code></p>
+          <label>Initial Investment (P)<input type="number" id="ci-p" value="10000" min="0" step="any"></label>
+          <label>Annual Interest Rate (%)<input type="number" id="ci-r" value="6" min="0" step="any"></label>
+          <label>Years (t)<input type="number" id="ci-t" value="10" min="0" max="100" step="any"></label>
+          <label>Compounding Frequency (n)
+            <select id="ci-n">
+              <option value="1">Annually (1)</option>
+              <option value="2">Semi-annually (2)</option>
+              <option value="4">Quarterly (4)</option>
+              <option value="12" selected>Monthly (12)</option>
+              <option value="365">Daily (365)</option>
+              <option value="cont">Continuously (e)</option>
+            </select>
+          </label>
+          <label>Monthly Contribution<input type="number" id="ci-pmt" value="100" min="0" step="any"></label>
+          <button type="submit" class="btn">Calculate</button>
+        </form>
+        <div class="result" id="r-compound"></div>
+      </div>
+      <div id="t-compound"></div>
+    </div>
+
+    <!-- LOAN -->
+    <div class="tab-panel" id="loan">
+      <div class="card grid-2">
+        <form id="f-loan" class="calc-form">
+          <h2>Loan Installment Simulation</h2>
+          <p class="muted">Compare <b>Flat</b>, <b>Effective</b> and <b>Annuity</b> interest methods.</p>
+          <label>Loan Amount<input type="number" id="ln-p" value="50000" min="0" step="any"></label>
+          <label>Annual Interest Rate (%)<input type="number" id="ln-r" value="10" min="0" step="any"></label>
+          <label>Tenor (months)<input type="number" id="ln-n" value="36" min="1" max="480" step="1"></label>
+          <label>Interest Method
+            <select id="ln-m">
+              <option value="annuity">Annuity (fixed payment)</option>
+              <option value="effective">Effective (reducing balance)</option>
+              <option value="flat">Flat Rate</option>
+            </select>
+          </label>
+          <button type="submit" class="btn">Simulate</button>
+        </form>
+        <div class="result" id="r-loan"></div>
+      </div>
+      <div id="cmp-loan"></div>
+      <div id="t-loan"></div>
+    </div>
+
+    <!-- DEPOSIT -->
+    <div class="tab-panel" id="deposit">
+      <div class="card grid-2">
+        <form id="f-deposit" class="calc-form">
+          <h2>Time Deposit Calculator</h2>
+          <p class="muted">Formula: <code>Net Interest = P × r × (m/12) × (1 − tax)</code></p>
+          <label>Deposit Amount<input type="number" id="dp-p" value="25000" min="0" step="any"></label>
+          <label>Annual Interest Rate (%)<input type="number" id="dp-r" value="4.5" min="0" step="any"></label>
+          <label>Term
+            <select id="dp-m">
+              <option value="1">1 month</option>
+              <option value="3">3 months</option>
+              <option value="6">6 months</option>
+              <option value="12" selected>12 months</option>
+              <option value="24">24 months</option>
+              <option value="36">36 months</option>
+            </select>
+          </label>
+          <label>Tax on Interest (%)<input type="number" id="dp-tax" value="20" min="0" max="100" step="any"></label>
+          <button type="submit" class="btn">Calculate</button>
+        </form>
+        <div class="result" id="r-deposit"></div>
+      </div>
+    </div>
+
+    <!-- RATE -->
+    <div class="tab-panel" id="rate">
+      <div class="card grid-2">
+        <form id="f-rate" class="calc-form">
+          <h2>APR ↔ APY Converter & Rule of 72</h2>
+          <p class="muted">Formula: <code>APY = (1 + APR/n)<sup>n</sup> − 1</code></p>
+          <label>Direction
+            <select id="rc-dir">
+              <option value="apr2apy">APR → APY</option>
+              <option value="apy2apr">APY → APR</option>
+            </select>
+          </label>
+          <label>Rate (%)<input type="number" id="rc-v" value="12" min="0" step="any"></label>
+          <label>Compounding per Year (n)
+            <select id="rc-n">
+              <option value="1">Annually (1)</option>
+              <option value="2">Semi-annually (2)</option>
+              <option value="4">Quarterly (4)</option>
+              <option value="12" selected>Monthly (12)</option>
+              <option value="52">Weekly (52)</option>
+              <option value="365">Daily (365)</option>
+            </select>
+          </label>
+          <button type="submit" class="btn">Convert</button>
+        </form>
+        <div class="result" id="r-rate"></div>
+      </div>
+    </div>
+
+    <p class="disclaimer-small">Results are estimates for education only. Actual bank figures may differ because of fees, rounding and day-count rules.</p>
+  </section>
+
+  <!-- BENEFITS -->
+  <section id="benefits" class="section alt">
+    <div class="container">
+      <h2 class="section-title">Benefits of Using InsuranceTutor</h2>
+      <p class="section-sub">Why thousands of students, borrowers and savers use our interest calculators</p>
+      <div class="cards-3">
+        <article class="feature">
+          <div class="f-icon">💡</div>
+          <h3>Understand the Formula, Not Just the Answer</h3>
+          <p>Each result shows the formula with your own numbers filled in. You learn how interest really works instead of trusting a black box.</p>
+        </article>
+        <article class="feature">
+          <div class="f-icon">💰</div>
+          <h3>Save Money on Loans</h3>
+          <p>Compare flat, effective and annuity methods side by side. Small differences in the interest method can add thousands to the total cost of a loan.</p>
+        </article>
+        <article class="feature">
+          <div class="f-icon">📈</div>
+          <h3>Plan Your Savings Growth</h3>
+          <p>See how compounding and monthly contributions grow your money year by year, so you can set realistic savings and investment goals.</p>
+        </article>
+        <article class="feature">
+          <div class="f-icon">🔒</div>
+          <h3>Private & Secure</h3>
+          <p>All calculations run locally in your browser. We never see, store or share the numbers you type.</p>
+        </article>
+        <article class="feature">
+          <div class="f-icon">🌍</div>
+          <h3>Works with Any Currency</h3>
+          <p>Switch between USD, EUR, GBP, IDR, INR and more. The formulas are universal, and only the number format changes.</p>
+        </article>
+        <article class="feature">
+          <div class="f-icon">⚡</div>
+          <h3>Fast, Free & Mobile Friendly</h3>
+          <p>No registration, no download, no paywall. Get results in under a second on any phone, tablet or computer.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEMS & SOLUTIONS -->
+  <section id="solutions" class="section">
+    <div class="container">
+      <h2 class="section-title">Common Money Problems & Our Solutions</h2>
+      <p class="section-sub">Real situations where knowing the right interest formula changes your decision</p>
+
+      <div class="ps-list">
+        <div class="ps">
+          <div class="ps-problem"><span class="tag tag-red">Problem</span>
+            <h3>"The loan rate looked low, but my payments feel too high."</h3>
+            <p>Many lenders advertise a <b>flat rate</b>. A 10% flat rate sounds cheap, but interest is charged on the full original amount even after you have repaid most of it.</p>
+          </div>
+          <div class="ps-solution"><span class="tag tag-green">Solution</span>
+            <p>Use the <a href="#loan" data-goto="loan">Loan Simulation</a>. It converts any flat rate into its <b>equivalent effective annual rate</b>. For example, 10% flat over 36 months ≈ <b>17.9% effective</b>. Use this number to compare offers fairly.</p>
+          </div>
+        </div>
+
+        <div class="ps">
+          <div class="ps-problem"><span class="tag tag-red">Problem</span>
+            <h3>"I don't know how much I will have when I retire."</h3>
+            <p>Without understanding compounding, most people underestimate how much small, regular savings can grow, or overestimate short-term growth.</p>
+          </div>
+          <div class="ps-solution"><span class="tag tag-green">Solution</span>
+            <p>The <a href="#compound" data-goto="compound">Compound Interest Calculator</a> shows a year-by-year table of balance, contributions and interest earned, so you can see exactly when compounding starts to work for you.</p>
+          </div>
+        </div>
+
+        <div class="ps">
+          <div class="ps-problem"><span class="tag tag-red">Problem</span>
+            <h3>"Two banks show different rates: APR and APY. Which is better?"</h3>
+            <p>APR ignores compounding while APY includes it. Comparing an APR with an APY is comparing apples to oranges.</p>
+          </div>
+          <div class="ps-solution"><span class="tag tag-green">Solution</span>
+            <p>Convert both to the same basis with the <a href="#rate" data-goto="rate">APR ↔ APY Converter</a>. For savings, choose the higher APY. For loans, compare the true yearly cost.</p>
+          </div>
+        </div>
+
+        <div class="ps">
+          <div class="ps-problem"><span class="tag tag-red">Problem</span>
+            <h3>"My deposit interest is less than I expected."</h3>
+            <p>Banks often deduct tax on interest, and the advertised rate is annual even for a 1-month or 3-month term.</p>
+          </div>
+          <div class="ps-solution"><span class="tag tag-green">Solution</span>
+            <p>The <a href="#deposit" data-goto="deposit">Time Deposit Calculator</a> shows gross interest, tax deducted and <b>net interest</b>, so your expectations match what actually lands in your account.</p>
+          </div>
+        </div>
+
+        <div class="ps">
+          <div class="ps-problem"><span class="tag tag-red">Problem</span>
+            <h3>"I'm a student and the textbook formulas confuse me."</h3>
+            <p>Formulas such as P(1 + r/n)<sup>nt</sup> or the annuity equation are hard to grasp without seeing real numbers.</p>
+          </div>
+          <div class="ps-solution"><span class="tag tag-green">Solution</span>
+            <p>Read our <a href="#formulas">Formula Guide</a> below. Every formula is explained with a worked example, and you can check your homework answers instantly with the calculators.</p>
+          </div>
+        </div>
+
+        <div class="ps">
+          <div class="ps-problem"><span class="tag tag-red">Problem</span>
+            <h3>"Should I pay off debt or invest first?"</h3>
+            <p>Without numbers, this decision is guesswork, and the wrong choice can cost you years of progress.</p>
+          </div>
+          <div class="ps-solution"><span class="tag tag-green">Solution</span>
+            <p>Compare your loan's effective rate with your expected investment return (APY). If the debt rate is higher, paying it down is usually the guaranteed "return". Use the <b>Rule of 72</b> to see how fast each one doubles.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMULA GUIDE -->
+  <section id="formulas" class="section alt">
+    <div class="container narrow">
+      <h2 class="section-title">The Complete Interest Formula Guide</h2>
+      <p class="section-sub">Every formula used on this site, explained with a worked example</p>
+
+      <article class="formula-block">
+        <h3>1. Simple Interest Formula</h3>
+        <div class="formula-box">I = P × r × t &nbsp;&nbsp;|&nbsp;&nbsp; A = P(1 + r t)</div>
+        <p><b>P</b> = principal, <b>r</b> = annual rate (decimal), <b>t</b> = time in years, <b>A</b> = final amount.
+          Simple interest is calculated only on the original principal. It is common in short-term loans, car loans with flat rates, and some bonds.</p>
+        <p class="example"><b>Example:</b> $10,000 at 5% for 3 years → I = 10,000 × 0.05 × 3 = <b>$1,500</b>. Final amount = <b>$11,500</b>.</p>
+      </article>
+
+      <article class="formula-block">
+        <h3>2. Compound Interest Formula</h3>
+        <div class="formula-box">A = P (1 + r/n)<sup>n t</sup></div>
+        <p>With compound interest you earn "interest on interest". The variable <b>n</b> is how many times per year the interest is added to the balance: 1 for annual, 4 for quarterly, 12 for monthly, 365 for daily.</p>
+        <p class="example"><b>Example:</b> $10,000 at 6% compounded monthly for 10 years → A = 10,000 × (1.005)<sup>120</sup> ≈ <b>$18,194</b>. Simple interest would give only $16,000.</p>
+      </article>
+
+      <article class="formula-block">
+        <h3>3. Continuous Compounding</h3>
+        <div class="formula-box">A = P · e<sup>r t</sup></div>
+        <p>This is the theoretical limit when compounding happens infinitely often. <b>e ≈ 2.71828</b>. It is used in finance theory, derivatives pricing and economics.</p>
+        <p class="example"><b>Example:</b> $10,000 at 6% for 10 years → 10,000 × e<sup>0.6</sup> ≈ <b>$18,221</b>.</p>
+      </article>
+
+      <article class="formula-block">
+        <h3>4. Future Value with Regular Contributions</h3>
+        <div class="formula-box">FV = P(1+i)<sup>N</sup> + PMT × [((1+i)<sup>N</sup> − 1) / i]</div>
+        <p><b>i</b> = interest rate per period, <b>N</b> = number of periods, <b>PMT</b> = contribution per period. This formula powers retirement, education and emergency-fund planning.</p>
+      </article>
+
+      <article class="formula-block">
+        <h3>5. Loan Annuity (Fixed Installment) Formula</h3>
+        <div class="formula-box">PMT = P × i / (1 − (1 + i)<sup>−n</sup>)</div>
+        <p>This is used for mortgages, home loans (KPR), and most bank loans. The payment stays the same every month. Early payments are mostly interest, while later payments are mostly principal.</p>
+        <p class="example"><b>Example:</b> $50,000 at 10% per year for 36 months → i = 0.10/12 = 0.008333. PMT ≈ <b>$1,613.36</b> per month. Total interest ≈ <b>$8,081</b>.</p>
+      </article>
+
+      <article class="formula-block">
+        <h3>6. Flat Rate vs Effective (Reducing Balance) Rate</h3>
+        <div class="formula-box">Flat: Interest/month = P × r / 12 &nbsp;&nbsp;|&nbsp;&nbsp; Effective: Interest/month = Remaining Balance × r / 12</div>
+        <p>With a <b>flat</b> rate, the monthly interest never decreases. With an <b>effective</b> rate, interest falls as you repay the principal.</p>
+        <div class="table-wrap">
+          <table class="data">
+            <thead><tr><th>$50,000 · 10% · 36 months</th><th>Flat</th><th>Effective</th><th>Annuity</th></tr></thead>
+            <tbody>
+              <tr><td>First payment</td><td>$1,805.56</td><td>$1,805.56</td><td>$1,613.36</td></tr>
+              <tr><td>Last payment</td><td>$1,805.56</td><td>$1,400.46</td><td>$1,613.36</td></tr>
+              <tr><td>Total interest</td><td>$15,000.00</td><td>$7,708.33</td><td>$8,080.95</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><b>Lesson:</b> With the same headline rate, a flat loan costs almost twice as much interest.</p>
+      </article>
+
+      <article class="formula-block">
+        <h3>7. APR to APY Conversion</h3>
+        <div class="formula-box">APY = (1 + APR/n)<sup>n</sup> − 1 &nbsp;&nbsp;|&nbsp;&nbsp; APR = n × [(1 + APY)<sup>1/n</sup> − 1]</div>
+        <p class="example"><b>Example:</b> A 12% APR compounded monthly → APY = (1.01)<sup>12</sup> − 1 ≈ <b>12.68%</b>.</p>
+      </article>
+
+      <article class="formula-block">
+        <h3>8. Rule of 72 (Doubling Time)</h3>
+        <div class="formula-box">Years to double ≈ 72 ÷ rate (%) &nbsp;&nbsp;|&nbsp;&nbsp; Exact: ln 2 ÷ ln(1 + r)</div>
+        <p class="example"><b>Example:</b> At 8%, money doubles in about 72 ÷ 8 = <b>9 years</b> (exact: 9.01 years). The same rule shows how fast <i>debt</i> doubles if left unpaid.</p>
+      </article>
+
+      <article class="formula-block">
+        <h3>9. Time Deposit Interest</h3>
+        <div class="formula-box">Net Interest = P × r × (months / 12) × (1 − tax rate)</div>
+        <p class="example"><b>Example:</b> $25,000 at 4.5% for 12 months with 20% tax → gross $1,125, tax $225, <b>net $900</b>.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- HOW TO USE -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">How to Use the Calculator</h2>
+      <ol class="steps">
+        <li><b>Choose a calculator</b> from the tabs: simple, compound, loan, deposit or rate converter.</li>
+        <li><b>Enter your numbers</b>: amount, interest rate and time. Results update instantly as you type.</li>
+        <li><b>Read the formula breakdown</b> to understand how the result was calculated.</li>
+        <li><b>Compare scenarios</b>: change the rate, tenor or method and watch the total cost change.</li>
+        <li><b>Make a decision</b> with confidence, or take the numbers to your bank or financial advisor.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="section alt">
+    <div class="container narrow">
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <details><summary>What is the difference between simple and compound interest?</summary>
+        <p>Simple interest is calculated only on the original principal. Compound interest is calculated on the principal plus all interest already earned. Over long periods, compound interest grows much faster.</p></details>
+      <details><summary>Is a flat interest rate cheaper than an effective rate?</summary>
+        <p>No. Because a flat rate charges interest on the original amount for the whole term, a 10% flat rate is roughly equal to 18% effective per year over 3 years. Always compare loans using the effective rate.</p></details>
+      <details><summary>Which compounding frequency is best for savers?</summary>
+        <p>The more frequently interest compounds, the more you earn. Daily beats monthly, and monthly beats annual. The difference is usually small, so compare the APY rather than the frequency alone.</p></details>
+      <details><summary>What is the difference between APR and APY?</summary>
+        <p>APR (Annual Percentage Rate) is the yearly rate without compounding. APY (Annual Percentage Yield) includes compounding and shows what you actually earn or pay in one year.</p></details>
+      <details><summary>Why are my early loan payments mostly interest?</summary>
+        <p>With the annuity method, interest is calculated on the remaining balance, which is largest at the start. As the balance falls, more of each payment goes to principal.</p></details>
+      <details><summary>Are these results exactly what my bank will charge?</summary>
+        <p>They are close estimates. Banks may add fees, insurance, admin charges or use different day-count conventions (360 vs 365 days). Always request the official schedule before signing.</p></details>
+      <details><summary>Is my data saved?</summary>
+        <p>No. Every calculation runs in your browser. Only your currency preference is stored locally on your device.</p></details>
+    </div>
+  </section>
+
+  <!-- DISCLAIMER -->
+  <section class="section">
+    <div class="container narrow">
+      <div class="notice">
+        <b>Disclaimer:</b> InsuranceTutor provides calculators and educational content for general information only. It is not financial, investment, tax or legal advice. Consult a licensed professional before making financial decisions.
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a href="/" class="logo logo-footer"><span class="logo-icon">%</span> Insurance<b>Tutor</b></a>
+      <p>Free interest formula calculators and easy-to-understand guides to help you borrow smarter and save better.</p>
+    </div>
+    <div>
+      <h4>Calculators</h4>
+      <a href="#simple" data-goto="simple">Simple Interest</a>
+      <a href="#compound" data-goto="compound">Compound Interest</a>
+      <a href="#loan" data-goto="loan">Loan Simulation</a>
+      <a href="#deposit" data-goto="deposit">Time Deposit</a>
+      <a href="#rate" data-goto="rate">APR ↔ APY</a>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact</a>
+      <a href="privacy-policy.html">Privacy Policy</a>
+      <a href="terms.html">Terms & Disclaimer</a>
+    </div>
+  </div>
+  <p class="copy">© <span id="year"></span> InsuranceTutor · insurancetutor.store · All rights reserved.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
