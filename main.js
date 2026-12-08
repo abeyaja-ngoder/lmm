@@ -1,0 +1,410 @@
+import { CATEGORIES, LESSONS as BASE_LESSONS } from './guides.js';
+import { EXTRA_LESSONS } from './guides-more.js';
+import { MORE_LESSONS_2 } from './guides-more-2.js';
+import { lessonIcon } from './icons.js';
+
+const LESSONS = [...BASE_LESSONS, ...EXTRA_LESSONS, ...MORE_LESSONS_2];
+const getLesson = (id) => LESSONS.find((lesson) => lesson.id === id);
+
+const CONTACT_EMAIL = 'hello@insurancetutor.store';
+const VIEWS = ['home', 'lessons', 'lesson', 'about', 'contact', 'editorial', 'privacy', 'terms', 'disclaimer'];
+const NEWSLETTER_KEY = 'newsletterEmail';
+
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+let catalog = {};
+const state = { cat: 'all', query: '' };
+
+// ---------- i18n (platform first, bundled catalog as fallback) ----------
+
+function t(key, values) {
+  const platform = window.miniappI18n?.t?.(key, values);
+  if (platform && platform !== key) return platform;
+  let text = catalog[key] ?? key;
+  if (values) {
+    for (const [name, value] of Object.entries(values)) {
+      text = text.replaceAll(`{${name}}`, String(value));
+    }
+  }
+  return text;
+}
+
+async function loadCatalog() {
+  if (window.miniappI18n) return;
+  try {
+    const res = await fetch('locales/en.json');
+    if (res.ok) catalog = await res.json();
+  } catch (err) {
+    console.warn('Catalog failed to load', err);
+  }
+}
+
+function applyStaticTranslations() {
+  if (window.miniappI18n) return;
+  $$('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
+  $$('[data-i18n-placeholder]').forEach((el) => { el.placeholder = t(el.dataset.i18nPlaceholder); });
+}
+
+// ---------- storage (graceful when unavailable) ----------
+
+async function storeGet(key) {
+  try {
+    return (await window.miniappsAI?.storage?.getItem(key)) ?? null;
+  } catch {
+    return null;
+  }
+}
+
+async function storeSet(key, value) {
+  try {
+    await window.miniappsAI?.storage?.setItem(key, value);
+    return true;
+  } catch (err) {
+    console.warn('Storage write failed', err);
+    return false;
+  }
+}
+
+// ---------- helpers ----------
+
+function formatDate(iso) {
+  const date = new Date(`${iso}T00:00:00`);
+  return Number.isNaN(date.getTime())
+    ? iso
+    : date.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+}
+
+function categoryLabel(cat) {
+  return t(`cat_${cat}`);
+}
+
+function makeEl(tag, className, text) {
+  const el = document.createElement(tag);
+  if (className) el.className = className;
+  if (text != null) el.textContent = text;
+  return el;
+}
+
+function setMessage(el, text, isError = false) {
+  el.textContent = text;
+  el.classList.toggle('is-error', isError);
+}
+
+function isValidEmail(value) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value.trim());
+}
+
+function newestFirst() {
+  return [...LESSONS].sort((a, b) => String(b.updated).localeCompare(String(a.updated)));
+}
+
+// ---------- routing ----------
+
+function parseRoute() {
+  const raw = location.hash.replace(/^#\/?/, '');
+  const [path, query = ''] = raw.split('?');
+  const [name, arg = ''] = path.split('/');
+  const params = new URLSearchParams(query);
+  return { name: VIEWS.includes(name) ? name : 'home', arg: decodeURIComponent(arg), params };
+}
+
+function showView(name) {
+  $$('[data-view]').forEach((section) => {
+    section.hidden = section.dataset.view !== name;
+  });
+  $$('[data-nav]').forEach((link) => {
+    const active = link.dataset.nav === name || (name === 'lesson' && link.dataset.nav === 'lessons');
+    if (active) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  });
+}
+
+function route() {
+  const { name, arg, params } = parseRoute();
+
+  if (name === 'lesson') {
+    const lesson = getLesson(arg);
+    if (!lesson) {
+      location.hash = '#/lessons';
+      return;
+    }
+    renderLesson(lesson);
+  } else if (name === 'lessons') {
+    const cat = params.get('cat');
+    state.cat = CATEGORIES.includes(cat) ? cat : 'all';
+    syncChips();
+    renderLessonList();
+  }
+
+  showView(name);
+  window.scrollTo(0, 0);
+}
+
+// ---------- shared card builders ----------
+
+function lessonCard(lesson) {
+  const link = document.createElement('a');
+  link.className = 'lesson-card';
+  link.href = `#/lesson/${lesson.id}`;
+  link.style.setProperty('--cat', `var(--cat-${lesson.category})`);
+
+  const thumb = makeEl('div', 'thumb');
+  thumb.append(
+    lessonIcon(lesson),
+    makeEl('span', 'tag', categoryLabel(lesson.category))
+  );
+
+  const body = makeEl('div', 'card-body');
+  body.append(
+    makeEl('h3', '', lesson.title),
+    makeEl('p', '', lesson.summary),
+    makeEl('p', 'meta', t('read_time', { minutes: lesson.minutes }))
+  );
+
+  link.append(thumb, body);
+  return link;
+}
+
+function rankItem(lesson, index) {
+  const li = document.createElement('li');
+  const link = document.createElement('a');
+  link.className = 'rank-item';
+  link.href = `#/lesson/${lesson.id}`;
+  link.style.setProperty('--cat', `var(--cat-${lesson.category})`);
+
+  const thumb = makeEl('span', 'rank-thumb');
+  thumb.setAttribute('aria-hidden', 'true');
+  thumb.append(lessonIcon(lesson), makeEl('span', 'rank-num', String(index + 1)));
+
+  link.append(thumb, makeEl('strong', '', lesson.title));
+  li.append(link);
+  return li;
+}
+
+// ---------- home ----------
+
+function renderPopular() {
+  const list = $('#popular-list');
+  list.replaceChildren(...LESSONS.slice(0, 5).map(rankItem));
+}
+
+function renderTopStory(lesson) {
+  const link = $('#top-story');
+  link.href = `#/lesson/${lesson.id}`;
+  link.style.setProperty('--cat', `var(--cat-${lesson.category})`);
+  $('#top-story-letter').replaceChildren(lessonIcon(lesson));
+  $('#top-story-tag').textContent = categoryLabel(lesson.category);
+  $('#top-story-title').textContent = lesson.title;
+  $('#top-story-summary').textContent = lesson.summary;
+  $('#top-story-meta').textContent = `${t('read_time', { minutes: lesson.minutes })} · ${t('lesson_updated', { date: formatDate(lesson.updated) })}`;
+}
+
+function renderLatest(lessons) {
+  const list = $('#latest-list');
+  list.replaceChildren(...lessons.map((lesson) => {
+    const link = document.createElement('a');
+    link.className = 'hero-tile';
+    link.href = `#/lesson/${lesson.id}`;
+    link.style.setProperty('--cat', `var(--cat-${lesson.category})`);
+    const body = makeEl('span', 'tile-body');
+    body.append(
+      makeEl('span', 'tag', categoryLabel(lesson.category)),
+      makeEl('strong', 'tile-title', lesson.title),
+      makeEl('span', 'meta', t('read_time', { minutes: lesson.minutes }))
+    );
+    link.append(lessonIcon(lesson), body);
+    return link;
+  }));
+}
+
+function renderCategorySections() {
+  const container = $('#category-sections');
+  container.replaceChildren();
+
+  CATEGORIES.forEach((cat) => {
+    const lessons = LESSONS.filter((lesson) => lesson.category === cat);
+    if (!lessons.length) return;
+
+    const section = document.createElement('section');
+    section.className = 'cat-section';
+    section.style.setProperty('--cat', `var(--cat-${cat})`);
+    section.setAttribute('aria-label', categoryLabel(cat));
+
+    const head = makeEl('div', 'cat-head');
+    const link = document.createElement('a');
+    link.href = `#/lessons?cat=${cat}`;
+    link.textContent = t('view_all');
+    head.append(makeEl('h2', '', categoryLabel(cat)), link);
+
+    const grid = makeEl('div', 'card-grid');
+    grid.append(...lessons.map(lessonCard));
+
+    section.append(head, grid);
+    container.append(section);
+  });
+}
+
+function renderHome() {
+  const sorted = newestFirst();
+  renderTopStory(sorted[0]);
+  renderLatest(sorted.slice(1, 3));
+  renderPopular();
+  renderCategorySections();
+}
+
+function setupHome() {
+  const search = $('#open-search');
+  search.setAttribute('aria-label', t('search_open'));
+  search.addEventListener('click', () => {
+    location.hash = '#/lessons';
+    setTimeout(() => $('#lesson-search').focus(), 60);
+  });
+}
+
+function setupNewsletter() {
+  const form = $('#newsletter-form');
+  const input = $('#newsletter-email');
+  const msg = $('#newsletter-msg');
+
+  storeGet(NEWSLETTER_KEY).then((saved) => {
+    if (saved && !input.value) input.value = saved;
+  });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!isValidEmail(input.value)) {
+      setMessage(msg, t('newsletter_error'), true);
+      input.focus();
+      return;
+    }
+    const saved = await storeSet(NEWSLETTER_KEY, input.value.trim());
+    setMessage(msg, saved ? t('newsletter_success') : t('newsletter_error'), !saved);
+  });
+}
+
+// ---------- lessons ----------
+
+function renderLessonList() {
+  const list = $('#lesson-list');
+  const empty = $('#lesson-empty');
+  const query = state.query.trim().toLowerCase();
+
+  const matches = LESSONS.filter((lesson) => {
+    if (state.cat !== 'all' && lesson.category !== state.cat) return false;
+    if (!query) return true;
+    return `${lesson.title} ${lesson.summary}`.toLowerCase().includes(query);
+  });
+
+  list.replaceChildren(...matches.map(lessonCard));
+  empty.hidden = matches.length > 0;
+}
+
+function syncChips() {
+  $$('#filter-chips .chip').forEach((chip) => {
+    const active = chip.dataset.cat === state.cat;
+    chip.classList.toggle('is-active', active);
+    chip.setAttribute('aria-pressed', String(active));
+  });
+}
+
+function setupLessonFilters() {
+  $('#filter-chips').addEventListener('click', (e) => {
+    const chip = e.target.closest('.chip');
+    if (!chip) return;
+    state.cat = chip.dataset.cat;
+    syncChips();
+    renderLessonList();
+  });
+
+  $('#lesson-search').addEventListener('input', (e) => {
+    state.query = e.target.value;
+    renderLessonList();
+  });
+}
+
+function renderLesson(lesson) {
+  document.title = `${lesson.title} | ${t('brand')}`;
+  $('#lesson-cat').textContent = categoryLabel(lesson.category);
+  $('#lesson-cat').style.color = `var(--cat-${lesson.category})`;
+  $('#lesson-title-el').textContent = lesson.title;
+  $('#lesson-meta').textContent = `${t('read_time', { minutes: lesson.minutes })} · ${t('lesson_updated', { date: formatDate(lesson.updated) })}`;
+  $('#lesson-summary').textContent = lesson.summary;
+
+  const body = $('#lesson-body');
+  body.replaceChildren();
+  lesson.sections.forEach((section) => {
+    body.append(makeEl('h2', '', section.heading));
+    section.paragraphs.forEach((text) => body.append(makeEl('p', '', text)));
+  });
+
+  const faq = $('#lesson-faq');
+  faq.replaceChildren();
+  lesson.faq.forEach((item) => {
+    const wrap = makeEl('div', 'faq-item');
+    wrap.append(makeEl('h3', '', item.q), makeEl('p', '', item.a));
+    faq.append(wrap);
+  });
+}
+
+// ---------- contact ----------
+
+function setupContact() {
+  const form = $('#contact-form');
+  const fields = {
+    name: $('#contact-name'),
+    email: $('#contact-email'),
+    message: $('#contact-message'),
+  };
+  const msg = $('#contact-msg');
+
+  const errorFor = (key) => $(`[data-error-for="contact-${key}"]`);
+
+  const validate = () => {
+    const errors = {
+      name: fields.name.value.trim() ? '' : t('contact_error_name'),
+      email: isValidEmail(fields.email.value) ? '' : t('contact_error_email'),
+      message: fields.message.value.trim() ? '' : t('contact_error_message'),
+    };
+    Object.entries(errors).forEach(([key, text]) => {
+      errorFor(key).textContent = text;
+      fields[key].setAttribute('aria-invalid', String(Boolean(text)));
+    });
+    return Object.values(errors).every((text) => !text);
+  };
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!validate()) {
+      const firstBad = Object.keys(fields).find((key) => fields[key].getAttribute('aria-invalid') === 'true');
+      if (firstBad) fields[firstBad].focus();
+      setMessage(msg, '', false);
+      return;
+    }
+    const subject = encodeURIComponent(`${t('brand')}: ${fields.name.value.trim()}`);
+    const body = encodeURIComponent(
+      `${fields.message.value.trim()}\n\n— ${fields.name.value.trim()} (${fields.email.value.trim()})`
+    );
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+    setMessage(msg, t('contact_success'));
+  });
+
+  $('#contact-direct').textContent = t('contact_direct', { email: CONTACT_EMAIL });
+}
+
+// ---------- boot ----------
+
+async function init() {
+  await loadCatalog();
+  applyStaticTranslations();
+  renderHome();
+  setupHome();
+  setupNewsletter();
+  setupLessonFilters();
+  setupContact();
+  window.addEventListener('hashchange', route);
+  if (!location.hash) location.hash = '#/home';
+  route();
+}
+
+init();
