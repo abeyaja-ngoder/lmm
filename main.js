@@ -1,7 +1,7 @@
 import { CATEGORIES, LESSONS as BASE_LESSONS } from './guides.js';
 import { EXTRA_LESSONS } from './guides-more.js';
 import { MORE_LESSONS_2 } from './guides-more-2.js';
-import { lessonIcon } from './icons.js';
+import { lessonIcon, categoryIcon } from './icons.js';
 
 const LESSONS = [...BASE_LESSONS, ...EXTRA_LESSONS, ...MORE_LESSONS_2];
 const getLesson = (id) => LESSONS.find((lesson) => lesson.id === id);
@@ -349,7 +349,32 @@ function renderCategorySections() {
   });
 }
 
+function renderTopicGrid() {
+  const grid = $('#topic-grid');
+  if (!grid) return;
+  grid.replaceChildren(...CATEGORIES.map((cat) => {
+    const count = LESSONS.filter((lesson) => lesson.category === cat).length;
+    const link = document.createElement('a');
+    link.className = 'topic-tile';
+    link.href = `/lessons?cat=${cat}`;
+    link.style.setProperty('--cat', `var(--cat-${cat})`);
+
+    const badge = makeEl('span', 'topic-badge');
+    badge.append(categoryIcon(cat));
+
+    link.append(
+      badge,
+      makeEl('span', 'topic-name', categoryLabel(cat)),
+      makeEl('span', 'topic-count', t('topic_count', { count }))
+    );
+    const item = document.createElement('li');
+    item.append(link);
+    return item;
+  }));
+}
+
 function renderHome() {
+  renderTopicGrid();
   const sorted = newestFirst();
   renderTopSlider(sorted.slice(0, SLIDE_COUNT));
   renderLatest(sorted.slice(1, 3));
