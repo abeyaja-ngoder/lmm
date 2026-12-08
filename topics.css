@@ -98,3 +98,35 @@
   font-size: 0.8rem;
   opacity: 0.7;
 }
+
+/* Popular guides: 3 guides per page, pages rotate automatically */
+#popular-list {
+  display: block;
+}
+
+#popular-list .pop-page {
+  display: none;
+  flex-direction: column;
+  gap: 0.6rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+#popular-list .pop-page.is-active {
+  display: flex;
+  animation: popFade 0.5s ease;
+}
+
+#popular-list .pop-page li {
+  margin: 0;
+}
+
+@keyframes popFade {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #popular-list .pop-page.is-active { animation: none; }
+}
