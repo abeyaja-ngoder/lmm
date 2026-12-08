@@ -47,15 +47,18 @@
 
         <section class="home-col" aria-labelledby="top-title">
           <h2 class="col-title" id="top-title" data-i18n="top_story_heading">Top story</h2>
-          <a class="hero-tile top-story" id="top-story" href="/lessons">
-            <span class="thumb-letter" id="top-story-letter" aria-hidden="true"></span>
-            <span class="tile-body">
-              <span class="tag" id="top-story-tag"></span>
-              <strong class="tile-title" id="top-story-title"></strong>
-              <span class="tile-summary" id="top-story-summary"></span>
-              <span class="meta" id="top-story-meta"></span>
-            </span>
-          </a>
+          <div class="slider" id="top-slider" aria-labelledby="top-title">
+            <div class="slider-track" id="top-story" aria-live="polite"></div>
+            <div class="slider-controls">
+              <button type="button" class="slider-btn" id="top-prev">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+              </button>
+              <div class="slider-dots" id="top-dots"></div>
+              <button type="button" class="slider-btn" id="top-next">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+              </button>
+            </div>
+          </div>
         </section>
 
         <section class="home-col" aria-labelledby="latest-title">
