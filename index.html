@@ -1,500 +1,251 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Free Interest & Loan Calculators | InsuranceTutor</title>
-<meta name="description" content="Free loan payment, flat vs effective interest, compound interest and APR to APY calculators. Clear results, amortization schedules and easy guides from InsuranceTutor.">
-<link rel="canonical" href="https://insurancetutor.store/">
-<meta property="og:title" content="Free Interest & Loan Calculators | InsuranceTutor">
-<meta property="og:description" content="Calculate loan payments, compare flat vs effective rates, grow savings with compound interest and convert APR to APY.">
-<meta property="og:url" content="https://insurancetutor.store/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="InsuranceTutor">
-<meta name="robots" content="index, follow">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebSite",
-"name":"InsuranceTutor","url":"https://insurancetutor.store/",
-"description":"Free interest and loan calculators with simple personal finance guides."}
-</script>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230f766e'/><text x='50' y='68' font-size='55' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>%</text></svg>">
-
-<!-- Google AdSense -->
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6792830044069567" crossorigin="anonymous"></script>
-
-<style>
-:root{--primary:#0f766e;--primary-dark:#115e59;--accent:#f59e0b;--bg:#f8fafc;--text:#1e293b;--muted:#64748b;--border:#e2e8f0}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
-a{color:var(--primary)}
-.container{width:100%;max-width:1150px;margin:0 auto;padding:0 20px}
-
-/* Header */
-.site-header{background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:50}
-.header-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:8px;font-size:1.3rem;text-decoration:none;color:var(--text)}
-.logo b{color:var(--primary)}
-.logo-icon{background:var(--primary);color:#fff;width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-weight:800}
-.nav{display:flex;gap:18px;flex-wrap:wrap}
-.nav a{text-decoration:none;color:var(--text);font-weight:500;font-size:.95rem}
-.nav a:hover{color:var(--primary)}
-
-/* Hero */
-.hero{background:linear-gradient(135deg,var(--primary),#0e7490);color:#fff;padding:60px 0 70px;text-align:center}
-.hero h1{font-size:2.6rem;line-height:1.2;margin-bottom:14px}
-.hero p{font-size:1.15rem;color:#ccfbf1;max-width:680px;margin:0 auto 26px}
-.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.btn{display:inline-block;padding:12px 24px;border-radius:10px;font-weight:700;text-decoration:none}
-.btn-white{background:#fff;color:var(--primary)}
-.btn-outline{border:2px solid #fff;color:#fff}
-
-/* Calculators */
-.calc-section{padding:50px 0}
-.section-title{text-align:center;font-size:1.9rem;margin-bottom:6px}
-.section-sub{text-align:center;color:var(--muted);margin-bottom:26px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:20px}
-.tab{border:1px solid var(--border);background:#fff;color:var(--text);padding:10px 18px;border-radius:999px;font-weight:600;cursor:pointer;font-size:.95rem}
-.tab:hover{border-color:var(--primary)}
-.tab.active{background:var(--primary);color:#fff;border-color:var(--primary)}
-.panel{display:none;background:#fff;border:1px solid var(--border);border-radius:16px;padding:26px;box-shadow:0 4px 14px rgba(15,23,42,.04)}
-.panel.active{display:block}
-.panel h3{font-size:1.35rem;margin-bottom:4px}
-.panel .desc{color:var(--muted);margin-bottom:18px}
-.calc-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;align-items:end}
-.field label{display:block;font-weight:600;font-size:.9rem;margin-bottom:6px}
-.field input,.field select{width:100%;padding:11px 12px;border:1px solid #cbd5e1;border-radius:10px;font-size:1rem;background:#fff;color:var(--text)}
-.field input:focus,.field select:focus{outline:2px solid #99f6e4;border-color:var(--primary)}
-.btn-calc{background:var(--primary);color:#fff;border:none;padding:12px 20px;border-radius:10px;font-weight:700;font-size:1rem;cursor:pointer}
-.btn-calc:hover{background:var(--primary-dark)}
-.result{margin-top:22px}
-.result:empty{display:none}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:16px}
-.card{background:#f0fdfa;border:1px solid #99f6e4;border-radius:12px;padding:14px}
-.card small{display:block;color:var(--muted);font-size:.82rem}
-.card strong{font-size:1.35rem;color:var(--primary-dark)}
-.card.warn{background:#fffbeb;border-color:#fde68a}
-.card.warn strong{color:#b45309}
-.note{background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:12px 14px;font-size:.95rem;margin-bottom:14px}
-.error{background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;border-radius:10px;padding:12px 14px}
-.table-wrap{overflow:auto;max-height:380px;border:1px solid var(--border);border-radius:10px}
-table{width:100%;border-collapse:collapse;font-size:.92rem}
-th,td{padding:9px 12px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap}
-th:first-child,td:first-child{text-align:left}
-thead th{background:#f1f5f9;position:sticky;top:0}
-.sub-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
-.sub-box{border:1px solid var(--border);border-radius:12px;padding:18px}
-.sub-box h4{margin-bottom:12px}
-.sub-box .calc-form{grid-template-columns:1fr}
-
-/* Info */
-.info{padding:10px 0 40px}
-.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
-.info-box{background:#fff;border:1px solid var(--border);border-radius:14px;padding:20px}
-.info-box h3{font-size:1.1rem;margin-bottom:6px}
-.info-box p{color:#475569;font-size:.95rem}
-
-/* Latest Articles */
-.home-blog{padding:40px 0 60px}
-.home-blog-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:22px}
-.home-blog-head h2{font-size:1.8rem;margin:0}
-.home-blog-head p{color:var(--muted);margin:4px 0 0}
-.home-blog-all{font-weight:700;text-decoration:none;color:var(--primary)}
-.home-blog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
-.home-blog-card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:22px;text-decoration:none;color:var(--text);display:flex;flex-direction:column;transition:.2s}
-.home-blog-card:hover{border-color:var(--primary);box-shadow:0 6px 18px rgba(15,118,110,.12);transform:translateY(-2px)}
-.home-blog-tag{display:inline-block;background:#ccfbf1;color:var(--primary-dark);font-size:.75rem;font-weight:700;padding:3px 10px;border-radius:20px;margin-bottom:10px;align-self:flex-start}
-.home-blog-card h3{font-size:1.15rem;line-height:1.35;margin:0 0 8px;color:var(--text)}
-.home-blog-card p{color:#475569;font-size:.95rem;margin:0 0 14px;flex:1}
-.home-blog-card span.more{color:var(--primary);font-weight:700;font-size:.9rem}
-
-/* Footer */
-.site-footer{background:#0f172a;color:#cbd5e1;padding:30px 0;text-align:center;font-size:.9rem}
-.site-footer p{margin:6px 0}
-.site-footer a{color:#cbd5e1;margin:0 8px;text-decoration:none}
-.site-footer a:hover{color:#5eead4}
-.site-footer .small{color:#94a3b8;font-size:.8rem;max-width:700px;margin:10px auto 0}
-
-@media(max-width:600px){
-  .hero{padding:44px 0 50px}
-  .hero h1{font-size:1.9rem}
-  .section-title{font-size:1.5rem}
-  .panel{padding:18px}
-  .header-inner{padding:10px 0}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="meta_title">InsuranceTutor: Learn Insurance Step by Step</title>
+  <meta name="description" content="Free, plain-language lessons on health, life, auto, home, and travel insurance, plus practical claim guidance.">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <a class="skip-link" href="#main" data-i18n="skip_link">Skip to main content</a>
 
-<!-- ===== HEADER ===== -->
-<header class="site-header">
-  <div class="container header-inner">
-    <a href="/" class="logo"><span class="logo-icon">%</span> Insurance<b>Tutor</b></a>
-    <nav class="nav">
-      <a href="#calculators">Calculators</a>
-      <a href="/blog/">Blog</a>
-      <a href="/about.html">About</a>
-      <a href="/contact.html">Contact</a>
-    </nav>
-  </div>
-</header>
-
-<!-- ===== HERO ===== -->
-<section class="hero">
-  <div class="container">
-    <h1>Free Interest & Loan Calculators</h1>
-    <p>Find your real monthly payment, compare flat and effective rates, grow your savings and convert APR to APY in seconds.</p>
-    <div class="hero-btns">
-      <a class="btn btn-white" href="#calculators">Start Calculating</a>
-      <a class="btn btn-outline" href="/blog/">Read the Guides</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#/home">
+        <span class="brand-mark" aria-hidden="true">IT</span>
+        <span data-i18n="brand">InsuranceTutor</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="#/home" data-nav="home" data-i18n="nav_home">Home</a>
+        <a href="#/lessons" data-nav="lessons" data-i18n="nav_guides">Guides</a>
+        <a href="#/lessons?cat=health" data-i18n="filter_health">Health</a>
+        <a href="#/lessons?cat=claims" data-i18n="filter_claims">Claims</a>
+        <a href="#/about" data-nav="about" data-i18n="nav_about">About</a>
+        <a href="#/contact" data-nav="contact" data-i18n="nav_contact">Contact</a>
+      </nav>
+      <button type="button" class="icon-btn" id="open-search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      </button>
     </div>
-  </div>
-</section>
+  </header>
 
-<!-- ===== CALCULATORS ===== -->
-<section class="calc-section" id="calculators">
-  <div class="container">
-    <h2 class="section-title">Choose a Calculator</h2>
-    <p class="section-sub">All calculations run in your browser. No data is stored.</p>
+  <main id="main" class="wrap">
+    <!-- HOME -->
+    <section data-view="home" aria-labelledby="home-title">
+      <h1 id="home-title" class="sr-only" data-i18n="hero_title">Learn insurance step by step.</h1>
 
-    <div class="tabs" role="tablist">
-      <button class="tab active" data-tab="loan" type="button">Loan Payment</button>
-      <button class="tab" data-tab="flat" type="button">Flat vs Effective</button>
-      <button class="tab" data-tab="compound" type="button">Compound Interest</button>
-      <button class="tab" data-tab="apy" type="button">APR ↔ APY</button>
-    </div>
+      <div class="ad-slot" role="note">
+        <span data-i18n="ad_label">Advertisement</span>
+      </div>
 
-    <!-- 1. LOAN PAYMENT -->
-    <div class="panel active" id="tab-loan">
-      <h3>Loan Payment Calculator</h3>
-      <p class="desc">Monthly payment, total interest and full amortization schedule for a standard (reducing balance) loan.</p>
-      <form class="calc-form" id="loanForm">
-        <div class="field"><label for="loanAmount">Loan amount ($)</label><input type="number" id="loanAmount" value="20000" min="0" step="any" required></div>
-        <div class="field"><label for="loanRate">Annual interest rate (%)</label><input type="number" id="loanRate" value="7" min="0" step="any" required></div>
-        <div class="field"><label for="loanYears">Loan term (years)</label><input type="number" id="loanYears" value="5" min="0.1" step="any" required></div>
-        <button class="btn-calc" type="submit">Calculate</button>
-      </form>
-      <div class="result" id="loanResult"></div>
-    </div>
+      <div class="home-top">
+        <section class="home-col" aria-labelledby="popular-title">
+          <h2 class="col-title" id="popular-title" data-i18n="popular_heading">Popular guides</h2>
+          <ol class="rank-list" id="popular-list"></ol>
+        </section>
 
-    <!-- 2. FLAT VS EFFECTIVE -->
-    <div class="panel" id="tab-flat">
-      <h3>Flat vs Effective Interest Rate</h3>
-      <p class="desc">See how much more a flat-rate loan costs compared with an effective (reducing balance) loan at the same advertised rate.</p>
-      <form class="calc-form" id="flatForm">
-        <div class="field"><label for="flatAmount">Loan amount ($)</label><input type="number" id="flatAmount" value="10000" min="0" step="any" required></div>
-        <div class="field"><label for="flatRate">Annual interest rate (%)</label><input type="number" id="flatRate" value="10" min="0" step="any" required></div>
-        <div class="field"><label for="flatYears">Loan term (years)</label><input type="number" id="flatYears" value="3" min="0.1" step="any" required></div>
-        <button class="btn-calc" type="submit">Compare</button>
-      </form>
-      <div class="result" id="flatResult"></div>
-    </div>
+        <section class="home-col" aria-labelledby="top-title">
+          <h2 class="col-title" id="top-title" data-i18n="top_story_heading">Top story</h2>
+          <a class="hero-tile top-story" id="top-story" href="#/lessons">
+            <span class="thumb-letter" id="top-story-letter" aria-hidden="true"></span>
+            <span class="tile-body">
+              <span class="tag" id="top-story-tag"></span>
+              <strong class="tile-title" id="top-story-title"></strong>
+              <span class="tile-summary" id="top-story-summary"></span>
+              <span class="meta" id="top-story-meta"></span>
+            </span>
+          </a>
+        </section>
 
-    <!-- 3. COMPOUND INTEREST -->
-    <div class="panel" id="tab-compound">
-      <h3>Compound Interest Calculator</h3>
-      <p class="desc">Estimate how your savings grow with compounding and optional monthly contributions.</p>
-      <form class="calc-form" id="compoundForm">
-        <div class="field"><label for="ciPrincipal">Initial deposit ($)</label><input type="number" id="ciPrincipal" value="10000" min="0" step="any" required></div>
-        <div class="field"><label for="ciMonthly">Monthly contribution ($)</label><input type="number" id="ciMonthly" value="200" min="0" step="any" required></div>
-        <div class="field"><label for="ciRate">Annual interest rate (%)</label><input type="number" id="ciRate" value="5" min="0" step="any" required></div>
-        <div class="field"><label for="ciYears">Years</label><input type="number" id="ciYears" value="10" min="0.1" step="any" required></div>
-        <div class="field"><label for="ciFreq">Compounding</label>
-          <select id="ciFreq">
-            <option value="1">Yearly</option>
-            <option value="4">Quarterly</option>
-            <option value="12" selected>Monthly</option>
-            <option value="365">Daily</option>
-          </select>
-        </div>
-        <button class="btn-calc" type="submit">Calculate</button>
-      </form>
-      <div class="result" id="compoundResult"></div>
-    </div>
+        <section class="home-col" aria-labelledby="latest-title">
+          <h2 class="col-title" id="latest-title" data-i18n="latest_heading">Latest</h2>
+          <div class="latest-list" id="latest-list"></div>
+        </section>
+      </div>
 
-    <!-- 4. APR <-> APY -->
-    <div class="panel" id="tab-apy">
-      <h3>APR ↔ APY Converter</h3>
-      <p class="desc">Convert a nominal rate (APR) into the effective yearly rate (APY), or the other way around.</p>
-      <div class="sub-grid">
-        <div class="sub-box">
-          <h4>APR → APY</h4>
-          <form class="calc-form" id="aprForm">
-            <div class="field"><label for="aprIn">APR (%)</label><input type="number" id="aprIn" value="24" min="0" step="any" required></div>
-            <div class="field"><label for="aprFreq">Compounding</label>
-              <select id="aprFreq">
-                <option value="1">Yearly</option>
-                <option value="4">Quarterly</option>
-                <option value="12" selected>Monthly</option>
-                <option value="365">Daily</option>
-              </select>
-            </div>
-            <button class="btn-calc" type="submit">Convert</button>
-          </form>
-          <div class="result" id="aprResult"></div>
-        </div>
-        <div class="sub-box">
-          <h4>APY → APR</h4>
-          <form class="calc-form" id="apyForm">
-            <div class="field"><label for="apyIn">APY (%)</label><input type="number" id="apyIn" value="5.12" min="0" step="any" required></div>
-            <div class="field"><label for="apyFreq">Compounding</label>
-              <select id="apyFreq">
-                <option value="1">Yearly</option>
-                <option value="4">Quarterly</option>
-                <option value="12" selected>Monthly</option>
-                <option value="365">Daily</option>
-              </select>
-            </div>
-            <button class="btn-calc" type="submit">Convert</button>
-          </form>
-          <div class="result" id="apyResult"></div>
+      <div id="category-sections"></div>
+
+      <aside class="newsletter card" aria-labelledby="newsletter-title">
+        <h2 id="newsletter-title" data-i18n="newsletter_title">One practical insurance tip a week</h2>
+        <p data-i18n="newsletter_text">A short, no-fluff tip every week. Unsubscribe anytime.</p>
+        <form id="newsletter-form" novalidate>
+          <label for="newsletter-email" data-i18n="newsletter_label">Email address</label>
+          <div class="inline-form">
+            <input id="newsletter-email" type="email" autocomplete="email" data-i18n-placeholder="newsletter_placeholder" placeholder="you@example.com">
+            <button type="submit" class="btn btn-accent" data-i18n="newsletter_subscribe">Subscribe</button>
+          </div>
+          <p class="form-msg" id="newsletter-msg" role="status" aria-live="polite"></p>
+        </form>
+      </aside>
+    </section>
+
+    <!-- LESSON LIST -->
+    <section data-view="lessons" aria-labelledby="lessons-title" hidden>
+      <p class="eyebrow" data-i18n="nav_guides">Guides</p>
+      <h1 id="lessons-title" data-i18n="lessons_title">All lessons</h1>
+      <p class="lead" data-i18n="lessons_intro">Short, practical lessons written in plain language.</p>
+
+      <div class="toolbar">
+        <label for="lesson-search" class="sr-only" data-i18n="search_label">Search lessons</label>
+        <input id="lesson-search" type="search" data-i18n-placeholder="search_placeholder" placeholder="Search lessons...">
+        <div class="chips" role="group" aria-label="Filter by topic" id="filter-chips">
+          <button type="button" class="chip is-active" data-cat="all" aria-pressed="true" data-i18n="filter_all">All</button>
+          <button type="button" class="chip" data-cat="health" aria-pressed="false" data-i18n="filter_health">Health</button>
+          <button type="button" class="chip" data-cat="life" aria-pressed="false" data-i18n="filter_life">Life</button>
+          <button type="button" class="chip" data-cat="auto" aria-pressed="false" data-i18n="filter_auto">Auto</button>
+          <button type="button" class="chip" data-cat="home" aria-pressed="false" data-i18n="filter_home">Home</button>
+          <button type="button" class="chip" data-cat="travel" aria-pressed="false" data-i18n="filter_travel">Travel</button>
+          <button type="button" class="chip" data-cat="claims" aria-pressed="false" data-i18n="filter_claims">Claims</button>
         </div>
       </div>
-    </div>
-  </div>
-</section>
 
-<!-- ===== INFO ===== -->
-<section class="info">
-  <div class="container">
-    <div class="info-grid">
-      <div class="info-box">
-        <h3>📊 Real Numbers</h3>
-        <p>See the total amount you will repay, not just the monthly payment, so you can compare offers fairly.</p>
+      <p class="empty" id="lesson-empty" data-i18n="no_results" hidden>No lessons match your search.</p>
+      <div class="card-grid" id="lesson-list"></div>
+    </section>
+
+    <!-- LESSON DETAIL -->
+    <section data-view="lesson" aria-labelledby="lesson-title-el" hidden>
+      <a class="back-link" href="#/lessons" data-i18n="lesson_back">Back to lessons</a>
+      <p class="eyebrow" id="lesson-cat"></p>
+      <h1 id="lesson-title-el"></h1>
+      <p class="meta" id="lesson-meta"></p>
+      <p class="lead" id="lesson-summary"></p>
+      <div class="lesson-body" id="lesson-body"></div>
+      <h2 class="section-title" data-i18n="faq_heading">Frequently asked questions</h2>
+      <div id="lesson-faq"></div>
+    </section>
+
+    <!-- ABOUT -->
+    <section data-view="about" aria-labelledby="about-title" hidden>
+      <p class="eyebrow" data-i18n="nav_about">About</p>
+      <h1 id="about-title" data-i18n="about_title">About InsuranceTutor</h1>
+      <div class="card prose">
+        <h2 data-i18n="about_what_heading">What is InsuranceTutor?</h2>
+        <p data-i18n="about_what_body">InsuranceTutor is a free library of practical insurance lessons.</p>
+        <h2 data-i18n="about_disclaimer_heading">Not insurance advice</h2>
+        <p data-i18n="about_disclaimer_body">InsuranceTutor is an educational resource.</p>
+        <h2 data-i18n="about_privacy_heading">Privacy</h2>
+        <p data-i18n="about_privacy_body">We do not require an account.</p>
       </div>
-      <div class="info-box">
-        <h3>⚖️ Flat vs Effective</h3>
-        <p>A "10%" flat loan is not the same as a "10%" effective loan. Our comparison shows the true equivalent rate.</p>
+    </section>
+
+    <!-- CONTACT -->
+    <section data-view="contact" aria-labelledby="contact-title" hidden>
+      <p class="eyebrow" data-i18n="nav_contact">Contact</p>
+      <h1 id="contact-title" data-i18n="contact_title">Contact us</h1>
+      <p class="lead" data-i18n="contact_intro">Questions, feedback, or corrections? Send us a message.</p>
+      <form id="contact-form" class="card form-stack" novalidate>
+        <div class="field">
+          <label for="contact-name" data-i18n="contact_name">Name</label>
+          <input id="contact-name" type="text" autocomplete="name" data-i18n-placeholder="contact_name_placeholder" placeholder="Your name">
+          <p class="field-error" data-error-for="contact-name" role="alert"></p>
+        </div>
+        <div class="field">
+          <label for="contact-email" data-i18n="contact_email">Email</label>
+          <input id="contact-email" type="email" autocomplete="email" data-i18n-placeholder="newsletter_placeholder" placeholder="you@example.com">
+          <p class="field-error" data-error-for="contact-email" role="alert"></p>
+        </div>
+        <div class="field">
+          <label for="contact-message" data-i18n="contact_message">Message</label>
+          <textarea id="contact-message" rows="5" data-i18n-placeholder="contact_message_placeholder" placeholder="How can we help?"></textarea>
+          <p class="field-error" data-error-for="contact-message" role="alert"></p>
+        </div>
+        <button type="submit" class="btn btn-primary" data-i18n="contact_send">Send message</button>
+        <p class="form-msg" id="contact-msg" role="status" aria-live="polite"></p>
+        <p class="meta" id="contact-direct"></p>
+      </form>
+    </section>
+
+    <!-- EDITORIAL POLICY -->
+    <section data-view="editorial" aria-labelledby="editorial-title" hidden>
+      <p class="eyebrow" data-i18n="nav_editorial">Editorial Policy</p>
+      <h1 id="editorial-title" data-i18n="editorial_title">Editorial Policy</h1>
+      <p class="lead" data-i18n="editorial_intro">How we research, write, review, and correct the lessons on InsuranceTutor.</p>
+      <div class="card prose">
+        <h2 data-i18n="editorial_purpose_heading">Our purpose</h2>
+        <p data-i18n="editorial_purpose_body">InsuranceTutor explains insurance in plain language so readers can understand their options before they buy coverage or file a claim. We cover health, life, auto, home, and travel insurance, plus practical claim steps.</p>
+        <h2 data-i18n="editorial_sources_heading">Where our information comes from</h2>
+        <p data-i18n="editorial_sources_body">We base lessons on public sources such as state insurance department guidance, consumer protection agencies, and published policy wording. Where rules differ by country or state, we say so. We do not present one rule as universal.</p>
+        <h2 data-i18n="editorial_review_heading">How content is reviewed</h2>
+        <p data-i18n="editorial_review_body">Each lesson is written, checked against its sources, and reviewed for clarity before publication. We update lessons when rules, terms, or widely cited figures change, and each lesson shows the date it was last updated.</p>
+        <h2 data-i18n="editorial_corrections_heading">Corrections</h2>
+        <p data-i18n="editorial_corrections_body">If you spot an error, tell us at hello@insurancetutor.store. We fix confirmed errors as soon as we can and note significant changes on the lesson.</p>
+        <h2 data-i18n="editorial_independence_heading">Independence</h2>
+        <p data-i18n="editorial_independence_body">Our lessons are educational. We do not sell insurance, and we do not accept payment to recommend a specific insurer or product. Advertising, when shown, is kept separate from editorial content.</p>
       </div>
-      <div class="info-box">
-        <h3>🔒 Private</h3>
-        <p>Everything is calculated in your browser. We do not store or send the numbers you enter.</p>
+    </section>
+
+    <!-- PRIVACY POLICY -->
+    <section data-view="privacy" aria-labelledby="privacy-title" hidden>
+      <p class="eyebrow" data-i18n="nav_privacy">Privacy Policy</p>
+      <h1 id="privacy-title" data-i18n="privacy_title">Privacy Policy</h1>
+      <p class="lead" data-i18n="privacy_intro">What information we collect, why, and how you can control it.</p>
+      <div class="card prose">
+        <h2 data-i18n="privacy_collect_heading">Information we collect</h2>
+        <p data-i18n="privacy_collect_body">InsuranceTutor does not require an account. If you subscribe to the newsletter, we store the email address you enter. If you send a contact message, we receive the name, email, and message you write. We do not ask for policy numbers, medical records, or other sensitive personal data.</p>
+        <h2 data-i18n="privacy_storage_heading">Where data is stored</h2>
+        <p data-i18n="privacy_storage_body">Your newsletter email is saved in the app storage on your device or account, so it can be filled in next time. Contact messages are sent through your own email app, and we do not store them on the site.</p>
+        <h2 data-i18n="privacy_ads_heading">Advertising and cookies</h2>
+        <p data-i18n="privacy_ads_body">Advertising partners, such as Google AdSense, may use cookies or similar technology to show ads and measure performance. You can manage ad personalization in your browser settings and in Google's ad settings.</p>
+        <h2 data-i18n="privacy_rights_heading">Your choices</h2>
+        <p data-i18n="privacy_rights_body">You can clear your saved email from your browser, or ask us to delete any information you sent us by writing to hello@insurancetutor.store.</p>
+        <h2 data-i18n="privacy_changes_heading">Changes to this policy</h2>
+        <p data-i18n="privacy_changes_body">We may update this policy when our practices change. Important changes will be noted on this page.</p>
       </div>
-    </div>
-  </div>
-</section>
+    </section>
 
-<!-- ===== LATEST ARTICLES ===== -->
-<section class="home-blog">
-  <div class="container">
-    <div class="home-blog-head">
-      <div>
-        <h2>Latest Guides</h2>
-        <p>Learn how interest and loans really work, with formulas and real examples.</p>
+    <!-- TERMS OF USE -->
+    <section data-view="terms" aria-labelledby="terms-title" hidden>
+      <p class="eyebrow" data-i18n="nav_terms">Terms of Use</p>
+      <h1 id="terms-title" data-i18n="terms_title">Terms of Use</h1>
+      <p class="lead" data-i18n="terms_intro">The rules for using InsuranceTutor.</p>
+      <div class="card prose">
+        <h2 data-i18n="terms_use_heading">Using the site</h2>
+        <p data-i18n="terms_use_body">InsuranceTutor is free to read for personal, non-commercial use. Do not misuse the site, interfere with how it works, or copy large parts of our lessons without permission. You may quote short passages with a link back to the lesson.</p>
+        <h2 data-i18n="terms_info_heading">Information only</h2>
+        <p data-i18n="terms_info_body">Content on this site is general education. It is not insurance, legal, tax, or financial advice, and it does not create a professional relationship. See our Disclaimer for more.</p>
+        <h2 data-i18n="terms_accuracy_heading">Accuracy</h2>
+        <p data-i18n="terms_accuracy_body">We work to keep lessons accurate and current, but insurance rules and products vary and change. We do not guarantee that every detail applies to your situation or is complete.</p>
+        <h2 data-i18n="terms_links_heading">Links to other sites</h2>
+        <p data-i18n="terms_links_body">The site may link to third-party websites. We do not control them and are not responsible for their content or practices.</p>
+        <h2 data-i18n="terms_liability_heading">Limitation of liability</h2>
+        <p data-i18n="terms_liability_body">To the fullest extent the law allows, InsuranceTutor is not liable for losses that result from using or relying on the site. Your use of the site is at your own risk.</p>
+        <h2 data-i18n="terms_changes_heading">Changes</h2>
+        <p data-i18n="terms_changes_body">We may update these terms. Continued use of the site after an update means you accept the revised terms.</p>
       </div>
-      <a class="home-blog-all" href="/blog/">View all articles →</a>
+    </section>
+
+    <!-- DISCLAIMER -->
+    <section data-view="disclaimer" aria-labelledby="disclaimer-title" hidden>
+      <p class="eyebrow" data-i18n="nav_disclaimer">Disclaimer</p>
+      <h1 id="disclaimer-title" data-i18n="disclaimer_title">Disclaimer</h1>
+      <p class="lead" data-i18n="disclaimer_intro">Please read this before you make any decision based on our lessons.</p>
+      <div class="card prose">
+        <h2 data-i18n="disclaimer_not_advice_heading">Not professional advice</h2>
+        <p data-i18n="disclaimer_not_advice_body">InsuranceTutor is an educational resource. We are not an insurer, broker, agent, lawyer, or financial adviser. Nothing on this site is a recommendation to buy, keep, or cancel any policy.</p>
+        <h2 data-i18n="disclaimer_policy_heading">Your policy comes first</h2>
+        <p data-i18n="disclaimer_policy_body">Your own policy wording, declarations page, and benefit summary decide what is covered. Read them carefully, and ask your insurer or a licensed professional when something is unclear.</p>
+        <h2 data-i18n="disclaimer_figures_heading">Examples and figures</h2>
+        <p data-i18n="disclaimer_figures_body">Examples, percentages, and costs are simplified for teaching. Real premiums, deductibles, and claim outcomes depend on your location, insurer, policy, and history.</p>
+        <h2 data-i18n="disclaimer_claims_heading">Claims and emergencies</h2>
+        <p data-i18n="disclaimer_claims_body">For an active claim, a dispute, or a medical or legal emergency, contact your insurer or the appropriate authority directly. Do not rely on this site for urgent decisions.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <nav class="footer-nav" aria-label="Legal">
+        <a href="#/editorial" data-nav="editorial" data-i18n="nav_editorial">Editorial Policy</a>
+        <a href="#/privacy" data-nav="privacy" data-i18n="nav_privacy">Privacy Policy</a>
+        <a href="#/terms" data-nav="terms" data-i18n="nav_terms">Terms of Use</a>
+        <a href="#/disclaimer" data-nav="disclaimer" data-i18n="nav_disclaimer">Disclaimer</a>
+      </nav>
+      <p data-i18n="footer_disclaimer">Educational content only. Not insurance advice.</p>
     </div>
+  </footer>
 
-    <div class="home-blog-grid">
-      <!-- ARTIKEL TERBARU DI PALING ATAS -->
-
-      <a class="home-blog-card" href="/blog/how-to-calculate-loan-payment.html">
-        <span class="home-blog-tag">Loans</span>
-        <h3>How to Calculate a Loan Payment (Formula + Examples)</h3>
-        <p>Step-by-step amortization formula, Excel PMT function and how the loan term changes total interest.</p>
-        <span class="more">Read guide →</span>
-      </a>
-
-      <a class="home-blog-card" href="/blog/apr-vs-apy-explained.html">
-        <span class="home-blog-tag">Interest</span>
-        <h3>APR vs APY: What's the Difference and Why It Matters</h3>
-        <p>How compounding turns APR into APY, with examples for savings accounts and credit cards.</p>
-        <span class="more">Read guide →</span>
-      </a>
-
-      <a class="home-blog-card" href="/blog/flat-vs-effective-interest-rate.html">
-        <span class="home-blog-tag">Loans</span>
-        <h3>Flat vs Effective Interest Rate: Which Loan Is Really Cheaper?</h3>
-        <p>Why a 10% flat rate can cost almost twice as much interest as a 10% effective rate.</p>
-        <span class="more">Read guide →</span>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ===== FOOTER ===== -->
-<footer class="site-footer">
-  <div class="container">
-    <p>
-      <a href="/about.html">About</a>
-      <a href="/contact.html">Contact</a>
-      <a href="/privacy-policy.html">Privacy Policy</a>
-      <a href="/terms.html">Terms</a>
-      <a href="/blog/">Blog</a>
-    </p>
-    <p>© <span id="year"></span> InsuranceTutor. All rights reserved.</p>
-    <p class="small">Calculators and articles are for educational purposes only and are not financial advice. Results are estimates. Always confirm final terms with your lender or bank.</p>
-  </div>
-</footer>
-
-<!-- ===== JAVASCRIPT ===== -->
-<script>
-(function () {
-  // Footer year
-  document.getElementById('year').textContent = new Date().getFullYear();
-
-  // Helpers
-  function $(id) { return document.getElementById(id); }
-  function num(id) { return parseFloat($(id).value); }
-  function money(n) {
-    return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  }
-  function pct(n, d) { return n.toFixed(d === undefined ? 2 : d) + '%'; }
-  function card(label, value, cls) {
-    return '<div class="card ' + (cls || '') + '"><small>' + label + '</small><strong>' + value + '</strong></div>';
-  }
-  function showError(el, msg) { el.innerHTML = '<div class="error">' + msg + '</div>'; }
-
-  // Monthly payment (reducing balance)
-  function payment(P, monthlyRate, n) {
-    if (monthlyRate === 0) return P / n;
-    return P * monthlyRate / (1 - Math.pow(1 + monthlyRate, -n));
-  }
-
-  // Find annual effective rate from a known monthly payment (bisection)
-  function solveAnnualRate(P, M, n) {
-    if (M * n <= P) return 0;
-    var lo = 0, hi = 1;
-    for (var k = 0; k < 200; k++) {
-      var mid = (lo + hi) / 2;
-      if (payment(P, mid, n) > M) hi = mid; else lo = mid;
-    }
-    return lo * 12 * 100;
-  }
-
-  // Tabs
-  var tabs = document.querySelectorAll('.tab');
-  tabs.forEach(function (tab) {
-    tab.addEventListener('click', function () {
-      tabs.forEach(function (t) { t.classList.remove('active'); });
-      document.querySelectorAll('.panel').forEach(function (p) { p.classList.remove('active'); });
-      tab.classList.add('active');
-      $('tab-' + tab.dataset.tab).classList.add('active');
-    });
-  });
-
-  // 1. Loan payment
-  $('loanForm').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var out = $('loanResult');
-    var P = num('loanAmount'), r = num('loanRate'), y = num('loanYears');
-    var n = Math.round(y * 12);
-    if (!(P > 0) || !(r >= 0) || !(n >= 1)) return showError(out, 'Please enter a valid amount, rate and term.');
-
-    var i = r / 100 / 12;
-    var M = payment(P, i, n);
-    var total = M * n;
-    var interest = total - P;
-
-    var rows = '', bal = P;
-    for (var m = 1; m <= n; m++) {
-      var intPart = bal * i;
-      var prin = M - intPart;
-      bal = bal - prin;
-      if (bal < 0.005) bal = 0;
-      rows += '<tr><td>' + m + '</td><td>' + money(M) + '</td><td>' + money(intPart) + '</td><td>' + money(prin) + '</td><td>' + money(bal) + '</td></tr>';
-    }
-
-    out.innerHTML =
-      '<div class="cards">' +
-        card('Monthly payment', money(M)) +
-        card('Total interest', money(interest), 'warn') +
-        card('Total repaid', money(total)) +
-        card('Number of payments', n) +
-      '</div>' +
-      '<div class="table-wrap"><table><thead><tr><th>Month</th><th>Payment</th><th>Interest</th><th>Principal</th><th>Balance</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
-  });
-
-  // 2. Flat vs effective
-  $('flatForm').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var out = $('flatResult');
-    var P = num('flatAmount'), r = num('flatRate'), y = num('flatYears');
-    var n = Math.round(y * 12);
-    if (!(P > 0) || !(r >= 0) || !(n >= 1)) return showError(out, 'Please enter a valid amount, rate and term.');
-
-    var t = n / 12;
-    var flatInterest = P * (r / 100) * t;
-    var flatM = (P + flatInterest) / n;
-
-    var effM = payment(P, r / 100 / 12, n);
-    var effInterest = effM * n - P;
-
-    var diff = flatInterest - effInterest;
-    var equiv = solveAnnualRate(P, flatM, n);
-
-    out.innerHTML =
-      '<div class="table-wrap" style="max-height:none;margin-bottom:16px"><table><thead><tr><th></th><th>Flat ' + pct(r) + '</th><th>Effective ' + pct(r) + '</th></tr></thead><tbody>' +
-        '<tr><td>Monthly payment</td><td>' + money(flatM) + '</td><td>' + money(effM) + '</td></tr>' +
-        '<tr><td>Total interest</td><td>' + money(flatInterest) + '</td><td>' + money(effInterest) + '</td></tr>' +
-        '<tr><td>Total repaid</td><td>' + money(P + flatInterest) + '</td><td>' + money(P + effInterest) + '</td></tr>' +
-      '</tbody></table></div>' +
-      '<div class="cards">' +
-        card('Extra cost of flat rate', money(diff), 'warn') +
-        card('Flat rate equals effective', pct(equiv)) +
-      '</div>' +
-      '<div class="note">A <b>' + pct(r) + ' flat</b> loan over ' + n + ' months costs the same as an <b>effective rate of about ' + pct(equiv) + '</b> per year. ' +
-      '<a href="/blog/flat-vs-effective-interest-rate.html">Learn why →</a></div>';
-  });
-
-  // 3. Compound interest
-  $('compoundForm').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var out = $('compoundResult');
-    var P = num('ciPrincipal'), C = num('ciMonthly'), r = num('ciRate'), y = num('ciYears');
-    var f = parseInt($('ciFreq').value, 10);
-    var months = Math.round(y * 12);
-    if (!(P >= 0) || !(C >= 0) || !(r >= 0) || !(months >= 1) || (P === 0 && C === 0)) {
-      return showError(out, 'Please enter a valid deposit or contribution, rate and number of years.');
-    }
-
-    // Equivalent monthly rate for the chosen compounding frequency
-    var im = Math.pow(1 + (r / 100) / f, f / 12) - 1;
-
-    var bal = P, contributed = P, rows = '';
-    for (var m = 1; m <= months; m++) {
-      bal = bal * (1 + im) + C;
-      contributed += C;
-      if (m % 12 === 0 || m === months) {
-        var yr = (m % 12 === 0) ? (m / 12) : (m / 12).toFixed(1);
-        rows += '<tr><td>' + yr + '</td><td>' + money(contributed) + '</td><td>' + money(bal - contributed) + '</td><td>' + money(bal) + '</td></tr>';
-      }
-    }
-
-    out.innerHTML =
-      '<div class="cards">' +
-        card('Final balance', money(bal)) +
-        card('Total contributed', money(contributed)) +
-        card('Interest earned', money(bal - contributed), 'warn') +
-      '</div>' +
-      '<div class="table-wrap"><table><thead><tr><th>Year</th><th>Contributed</th><th>Interest earned</th><th>Balance</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
-  });
-
-  // 4a. APR -> APY
-  $('aprForm').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var out = $('aprResult');
-    var apr = num('aprIn'), f = parseInt($('aprFreq').value, 10);
-    if (!(apr >= 0)) return showError(out, 'Please enter a valid APR.');
-    var apy = (Math.pow(1 + (apr / 100) / f, f) - 1) * 100;
-    out.innerHTML = '<div class="cards">' + card('APY (effective yearly rate)', pct(apy, 3)) + '</div>';
-  });
-
-  // 4b. APY -> APR
-  $('apyForm').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var out = $('apyResult');
-    var apy = num('apyIn'), f = parseInt($('apyFreq').value, 10);
-    if (!(apy >= 0)) return showError(out, 'Please enter a valid APY.');
-    var apr = f * (Math.pow(1 + apy / 100, 1 / f) - 1) * 100;
-    out.innerHTML = '<div class="cards">' + card('APR (nominal yearly rate)', pct(apr, 3)) + '</div>';
-  });
-
-  // Show example results on first load
-  ['loanForm', 'flatForm', 'compoundForm', 'aprForm', 'apyForm'].forEach(function (id) {
-    $(id).dispatchEvent(new Event('submit', { cancelable: true }));
-  });
-})();
-</script>
+  <script type="module" src="main.js"></script>
 </body>
 </html>
