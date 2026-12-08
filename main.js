@@ -102,11 +102,20 @@ function newestFirst() {
 // ---------- routing ----------
 
 function parseRoute() {
-  const raw = location.hash.replace(/^#\/?/, '');
-  const [path, query = ''] = raw.split('?');
-  const [name, arg = ''] = path.split('/');
-  const params = new URLSearchParams(query);
+  const path = location.pathname.replace(/^\/+|\/+$/g, '');
+  const [name = '', arg = ''] = path.split('/');
+  const params = new URLSearchParams(location.search);
   return { name: VIEWS.includes(name) ? name : 'home', arg: decodeURIComponent(arg), params };
+}
+
+function navigate(path, replace = false) {
+  try {
+    if (replace) history.replaceState(null, '', path);
+    else history.pushState(null, '', path);
+  } catch (err) {
+    console.warn('History update failed', err);
+  }
+  route();
 }
 
 function showView(name) {
@@ -126,7 +135,7 @@ function route() {
   if (name === 'lesson') {
     const lesson = getLesson(arg);
     if (!lesson) {
-      location.hash = '#/lessons';
+      navigate('/lessons', true);
       return;
     }
     renderLesson(lesson);
@@ -146,7 +155,7 @@ function route() {
 function lessonCard(lesson) {
   const link = document.createElement('a');
   link.className = 'lesson-card';
-  link.href = `#/lesson/${lesson.id}`;
+  link.href = `/lesson/${lesson.id}`;
   link.style.setProperty('--cat', `var(--cat-${lesson.category})`);
 
   const thumb = makeEl('div', 'thumb');
@@ -170,7 +179,7 @@ function rankItem(lesson, index) {
   const li = document.createElement('li');
   const link = document.createElement('a');
   link.className = 'rank-item';
-  link.href = `#/lesson/${lesson.id}`;
+  link.href = `/lesson/${lesson.id}`;
   link.style.setProperty('--cat', `var(--cat-${lesson.category})`);
 
   const thumb = makeEl('span', 'rank-thumb');
@@ -191,7 +200,7 @@ function renderPopular() {
 
 function renderTopStory(lesson) {
   const link = $('#top-story');
-  link.href = `#/lesson/${lesson.id}`;
+  link.href = `/lesson/${lesson.id}`;
   link.style.setProperty('--cat', `var(--cat-${lesson.category})`);
   $('#top-story-letter').replaceChildren(lessonIcon(lesson));
   $('#top-story-tag').textContent = categoryLabel(lesson.category);
@@ -205,7 +214,7 @@ function renderLatest(lessons) {
   list.replaceChildren(...lessons.map((lesson) => {
     const link = document.createElement('a');
     link.className = 'hero-tile';
-    link.href = `#/lesson/${lesson.id}`;
+    link.href = `/lesson/${lesson.id}`;
     link.style.setProperty('--cat', `var(--cat-${lesson.category})`);
     const body = makeEl('span', 'tile-body');
     body.append(
@@ -233,7 +242,7 @@ function renderCategorySections() {
 
     const head = makeEl('div', 'cat-head');
     const link = document.createElement('a');
-    link.href = `#/lessons?cat=${cat}`;
+    link.href = `/lessons?cat=${cat}`;
     link.textContent = t('view_all');
     head.append(makeEl('h2', '', categoryLabel(cat)), link);
 
@@ -257,7 +266,7 @@ function setupHome() {
   const search = $('#open-search');
   search.setAttribute('aria-label', t('search_open'));
   search.addEventListener('click', () => {
-    location.hash = '#/lessons';
+    navigate('/lessons');
     setTimeout(() => $('#lesson-search').focus(), 60);
   });
 }
@@ -392,6 +401,18 @@ function setupContact() {
   $('#contact-direct').textContent = t('contact_direct', { email: CONTACT_EMAIL });
 }
 
+function setupLinks() {
+  document.addEventListener('click', (e) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const link = e.target.closest('a[href]');
+    if (!link || link.target || link.hasAttribute('download')) return;
+    const href = link.getAttribute('href');
+    if (!href.startsWith('/')) return;
+    e.preventDefault();
+    navigate(href);
+  });
+}
+
 // ---------- boot ----------
 
 async function init() {
@@ -402,8 +423,8 @@ async function init() {
   setupNewsletter();
   setupLessonFilters();
   setupContact();
-  window.addEventListener('hashchange', route);
-  if (!location.hash) location.hash = '#/home';
+  window.addEventListener('popstate', route);
+  setupLinks();
   route();
 }
 
