@@ -198,15 +198,110 @@ function renderPopular() {
   list.replaceChildren(...LESSONS.slice(0, 5).map(rankItem));
 }
 
-function renderTopStory(lesson) {
-  const link = $('#top-story');
+// ---------- top story slider ----------
+
+const SLIDE_COUNT = 5;
+const SLIDE_INTERVAL = 6000;
+const slider = { index: 0, total: 0, timer: null };
+
+function slideEl(lesson) {
+  const link = document.createElement('a');
+  link.className = 'hero-tile top-story slide';
   link.href = `/lesson/${lesson.id}`;
   link.style.setProperty('--cat', `var(--cat-${lesson.category})`);
-  $('#top-story-letter').replaceChildren(lessonIcon(lesson));
-  $('#top-story-tag').textContent = categoryLabel(lesson.category);
-  $('#top-story-title').textContent = lesson.title;
-  $('#top-story-summary').textContent = lesson.summary;
-  $('#top-story-meta').textContent = `${t('read_time', { minutes: lesson.minutes })} · ${t('lesson_updated', { date: formatDate(lesson.updated) })}`;
+
+  const body = makeEl('span', 'tile-body');
+  body.append(
+    makeEl('span', 'tag', categoryLabel(lesson.category)),
+    makeEl('strong', 'tile-title', lesson.title),
+    makeEl('span', 'tile-summary', lesson.summary),
+    makeEl('span', 'meta', `${t('read_time', { minutes: lesson.minutes })} · ${t('lesson_updated', { date: formatDate(lesson.updated) })}`)
+  );
+
+  link.append(lessonIcon(lesson), body);
+  return link;
+}
+
+function renderTopSlider(lessons) {
+  slider.total = lessons.length;
+  $('#top-story').replaceChildren(...lessons.map(slideEl));
+  $('#top-dots').replaceChildren(...lessons.map((_, i) => {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = 'slider-dot';
+    dot.dataset.index = String(i);
+    dot.setAttribute('aria-label', t('featured_dot', { n: i + 1 }));
+    return dot;
+  }));
+  showSlide(0);
+}
+
+function showSlide(index) {
+  if (!slider.total) return;
+  slider.index = (index + slider.total) % slider.total;
+  $$('#top-story .slide').forEach((el, i) => {
+    el.classList.toggle('is-active', i === slider.index);
+  });
+  $$('#top-dots .slider-dot').forEach((dot, i) => {
+    const active = i === slider.index;
+    dot.classList.toggle('is-active', active);
+    dot.setAttribute('aria-current', String(active));
+  });
+}
+
+function stopAutoplay() {
+  clearInterval(slider.timer);
+  slider.timer = null;
+}
+
+function startAutoplay() {
+  stopAutoplay();
+  const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  if (slider.total < 2 || reduced) return;
+  slider.timer = setInterval(() => showSlide(slider.index + 1), SLIDE_INTERVAL);
+}
+
+function resumeAutoplay() {
+  const box = $('#top-slider');
+  if (box.matches(':hover') || box.contains(document.activeElement)) return;
+  startAutoplay();
+}
+
+function setupTopSlider() {
+  const box = $('#top-slider');
+  const prev = $('#top-prev');
+  const next = $('#top-next');
+  prev.setAttribute('aria-label', t('featured_prev'));
+  next.setAttribute('aria-label', t('featured_next'));
+
+  prev.addEventListener('click', () => { showSlide(slider.index - 1); resumeAutoplay(); });
+  next.addEventListener('click', () => { showSlide(slider.index + 1); resumeAutoplay(); });
+  $('#top-dots').addEventListener('click', (e) => {
+    const dot = e.target.closest('.slider-dot');
+    if (!dot) return;
+    showSlide(Number(dot.dataset.index));
+    resumeAutoplay();
+  });
+
+  box.addEventListener('mouseenter', stopAutoplay);
+  box.addEventListener('mouseleave', resumeAutoplay);
+  box.addEventListener('focusin', stopAutoplay);
+  box.addEventListener('focusout', (e) => {
+    if (!box.contains(e.relatedTarget)) resumeAutoplay();
+  });
+
+  let startX = null;
+  box.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
+  box.addEventListener('touchend', (e) => {
+    if (startX === null) return;
+    const dx = e.changedTouches[0].clientX - startX;
+    startX = null;
+    if (Math.abs(dx) < 40) return;
+    showSlide(slider.index + (dx < 0 ? 1 : -1));
+    resumeAutoplay();
+  });
+
+  startAutoplay();
 }
 
 function renderLatest(lessons) {
@@ -256,7 +351,7 @@ function renderCategorySections() {
 
 function renderHome() {
   const sorted = newestFirst();
-  renderTopStory(sorted[0]);
+  renderTopSlider(sorted.slice(0, SLIDE_COUNT));
   renderLatest(sorted.slice(1, 3));
   renderPopular();
   renderCategorySections();
@@ -420,6 +515,7 @@ async function init() {
   applyStaticTranslations();
   renderHome();
   setupHome();
+  setupTopSlider();
   setupNewsletter();
   setupLessonFilters();
   setupContact();
