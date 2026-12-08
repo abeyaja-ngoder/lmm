@@ -74,6 +74,7 @@
   "featured_label": "Featured lesson",
   "featured_prev": "Previous featured lesson",
   "featured_next": "Next featured lesson",
+  "featured_dot": "Show featured lesson {n}",
   "search_open": "Search lessons",
   "categories_heading": "Browse by category",
   "nav_editorial": "Editorial Policy",
