@@ -193,9 +193,91 @@ function rankItem(lesson, index) {
 
 // ---------- home ----------
 
+// ---------- popular guides slider + all-guides dropdown ----------
+
+const POPULAR_PER_PAGE = 3;
+const POPULAR_COUNT = 15;
+const popular = { index: 0, total: 0 };
+
+function popularPage(lessons, pageIndex) {
+  const list = document.createElement('ul');
+  list.className = 'pop-page';
+  list.append(...lessons.map((lesson, i) => rankItem(lesson, pageIndex * POPULAR_PER_PAGE + i)));
+  return list;
+}
+
 function renderPopular() {
-  const list = $('#popular-list');
-  list.replaceChildren(...LESSONS.slice(0, 5).map(rankItem));
+  const items = LESSONS.slice(0, POPULAR_COUNT);
+  const pages = [];
+  for (let i = 0; i < items.length; i += POPULAR_PER_PAGE) {
+    pages.push(items.slice(i, i + POPULAR_PER_PAGE));
+  }
+  popular.total = pages.length;
+  $('#popular-list').replaceChildren(...pages.map((page, i) => popularPage(page, i)));
+  $('#popular-dots').replaceChildren(...pages.map((_, i) => {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = 'slider-dot';
+    dot.dataset.index = String(i);
+    dot.setAttribute('aria-label', t('popular_dot', { n: i + 1 }));
+    return dot;
+  }));
+  showPopular(0);
+}
+
+function showPopular(index) {
+  if (!popular.total) return;
+  popular.index = (index + popular.total) % popular.total;
+  $$('#popular-list .pop-page').forEach((el, i) => {
+    el.classList.toggle('is-active', i === popular.index);
+  });
+  $$('#popular-dots .slider-dot').forEach((dot, i) => {
+    const active = i === popular.index;
+    dot.classList.toggle('is-active', active);
+    dot.setAttribute('aria-current', String(active));
+  });
+}
+
+const POPULAR_INTERVAL = 6000;
+let popularTimer = null;
+
+function stopPopularAutoplay() {
+  clearInterval(popularTimer);
+  popularTimer = null;
+}
+
+function startPopularAutoplay() {
+  stopPopularAutoplay();
+  const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  if (popular.total < 2 || reduced) return;
+  popularTimer = setInterval(() => showPopular(popular.index + 1), POPULAR_INTERVAL);
+}
+
+function setupPopularAutoplay() {
+  const box = $('#popular-slider');
+  box.addEventListener('mouseenter', stopPopularAutoplay);
+  box.addEventListener('mouseleave', startPopularAutoplay);
+  box.addEventListener('focusin', stopPopularAutoplay);
+  box.addEventListener('focusout', (e) => {
+    if (!box.contains(e.relatedTarget)) startPopularAutoplay();
+  });
+  startPopularAutoplay();
+}
+
+function setupPopular() {
+  const prev = $('#popular-prev');
+  const next = $('#popular-next');
+  prev.setAttribute('aria-label', t('popular_prev'));
+  next.setAttribute('aria-label', t('popular_next'));
+
+  prev.addEventListener('click', () => showPopular(popular.index - 1));
+  next.addEventListener('click', () => showPopular(popular.index + 1));
+  $('#popular-dots').addEventListener('click', (e) => {
+    const dot = e.target.closest('.slider-dot');
+    if (dot) showPopular(Number(dot.dataset.index));
+  });
+
+  setupPopularAutoplay();
 }
 
 // ---------- top story slider ----------
@@ -541,6 +623,7 @@ async function init() {
   renderHome();
   setupHome();
   setupTopSlider();
+  setupPopular();
   setupNewsletter();
   setupLessonFilters();
   setupContact();
