@@ -1,271 +1,87 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title data-i18n="meta_title">InsuranceTutor: Learn Insurance Step by Step</title>
-  <meta name="description" content="Free, plain-language lessons on health, life, auto, home, and travel insurance, plus practical claim guidance.">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="topics.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Plain-Language Guides to Insurance, Loans and Personal Finance | Insurance Insight</title>
+<meta name="description" content="Plain-language guides to insurance, loans and personal finance: how coverage works, how to read a loan offer, and how to build a budget, savings and credit.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://insurancetutor.store/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Insurance Insight">
+<meta property="og:title" content="Plain-Language Guides to Insurance, Loans and Personal Finance | Insurance Insight">
+<meta property="og:description" content="Plain-language guides to insurance, loans and personal finance: how coverage works, how to read a loan offer, and how to build a budget, savings and credit.">
+<meta name="google-adsense-account" content="ca-pub-6792830044069567">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📰%3C/text%3E%3C/svg%3E">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6792830044069567" crossorigin="anonymous"></script>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{--bg:#f4f4f4;--card:#fff;--text:#222;--muted:#666;--line:#e3e3e3;--accent:#c83c00}
+@media(prefers-color-scheme:dark){:root{--bg:#141414;--card:#1f1f1f;--text:#eee;--muted:#aaa;--line:#333}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.7 "Source Sans 3",system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+header{background:var(--accent);position:sticky;top:0;z-index:20}
+.bar{max-width:1200px;margin:auto;display:flex;gap:20px;align-items:center;padding:0 16px;height:52px;color:#fff;overflow-x:auto}
+.logo{font-weight:700;font-size:20px;margin-right:auto;white-space:nowrap}
+.bar a{font-weight:600;white-space:nowrap}
+main{max-width:1200px;margin:20px auto;padding:0 16px}
+.sec{font-size:18px;margin:0 0 12px;padding-bottom:6px;border-bottom:2px solid var(--line);position:relative}
+.sec::after{content:"";position:absolute;left:0;bottom:-2px;width:60px;height:2px;background:var(--accent)}
+.top{display:grid;grid-template-columns:1fr 1.7fr 1fr;gap:16px;margin-bottom:28px}
+@media(max-width:900px){.top{grid-template-columns:1fr}}
+.tr{display:flex;gap:12px;background:var(--card);margin-bottom:10px}
+.th{width:88px;min-height:84px;flex:none;display:grid;place-items:center;font-size:30px;position:relative}
+.num{position:absolute;left:0;bottom:0;background:var(--accent);color:#fff;width:24px;height:24px;text-align:center;font-size:13px;font-weight:700}
+.tr div:last-child{padding:6px 8px 6px 0;font-weight:700;font-size:15px;line-height:1.3}
+.hero,.mini{position:relative;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;overflow:hidden;margin-bottom:10px}
+.hero{min-height:400px}.mini{min-height:195px}
+.em{position:absolute;top:24px;right:24px;font-size:100px;opacity:.9}.mini .em{font-size:60px;top:14px;right:14px}
+.hero h2{font-size:32px;line-height:1.15;margin:10px 0}.mini h3{font-size:18px;line-height:1.25;margin:8px 0}
+.hero p{margin:0 0 8px;font-size:16px;color:#f1f1f1}
+.tag{background:var(--accent);color:#fff;font-size:13px;font-weight:700;padding:1px 10px;width:fit-content;display:inline-block}
+.meta{font-size:13px;color:var(--muted)}.hero .meta,.mini .meta{color:#eee}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-bottom:28px}
+.card{background:var(--card)}
+.img{height:150px;display:grid;place-items:center;font-size:56px;position:relative}
+.img .tag{position:absolute;left:12px;bottom:12px;font-size:12px}
+.tx{padding:12px}.tx h3{font-size:17px;line-height:1.3;margin:0 0 8px}
+.tx p{margin:0 0 8px;font-size:15px;color:var(--muted);line-height:1.5}
+.card:hover h3,.tr:hover,.mini:hover h3,.hero:hover h2{text-decoration:underline}
+.full{background:var(--card);padding:28px;max-width:780px;margin:auto}
+.full h1{font-size:34px;line-height:1.2;margin:10px 0}
+.full h2{font-size:23px;line-height:1.3;margin:28px 0 8px}
+.full .img{height:220px;margin:16px 0}
+.full p,.full li{margin:0 0 1em}
+.full ul,.full ol{padding-left:22px;margin:0 0 1em}
+.full li{margin-bottom:.45em}
+.full a.b,.full p a,.full li a{color:var(--accent);font-weight:700}
+.crumbs{font-size:14px;color:var(--muted)}
+.note{border-left:4px solid var(--accent);padding:8px 14px;background:var(--bg);font-size:14px;color:var(--muted)}
+.related{max-width:780px;margin:28px auto 0}
+.ad{max-width:780px;margin:24px auto}
+.lead{font-size:19px;color:var(--muted)}
+footer{background:#111;color:#bbb;margin-top:40px;padding:28px 16px;text-align:center;font-size:14px}
+footer a{margin:0 10px;color:#fff;white-space:nowrap;line-height:2}
+
+.full table{width:100%;border-collapse:collapse;margin:0 0 1.2em;font-size:15px;display:block;overflow-x:auto}.full th,.full td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}.full th{background:var(--bg);font-weight:700}
+</style>
 </head>
 <body>
-  <a class="skip-link" href="#main" data-i18n="skip_link">Skip to main content</a>
-
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="/">
-        <span class="brand-mark" aria-hidden="true">IT</span>
-        <span data-i18n="brand">InsuranceTutor</span>
-      </a>
-      <nav class="site-nav" aria-label="Main">
-        <a href="/" data-nav="home" data-i18n="nav_home">Home</a>
-        <a href="/lessons" data-nav="lessons" data-i18n="nav_guides">Guides</a>
-        <a href="/lessons?cat=health" data-i18n="filter_health">Health</a>
-        <a href="/lessons?cat=claims" data-i18n="filter_claims">Claims</a>
-        <a href="/about" data-nav="about" data-i18n="nav_about">About</a>
-        <a href="/contact" data-nav="contact" data-i18n="nav_contact">Contact</a>
-      </nav>
-      <button type="button" class="icon-btn" id="open-search">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-      </button>
-    </div>
-  </header>
-
-  <main id="main" class="wrap">
-    <!-- HOME -->
-    <section data-view="home" aria-labelledby="home-title">
-      <h1 id="home-title" class="sr-only" data-i18n="hero_title">Learn insurance step by step.</h1>
-
-      <div class="ad-slot" role="note">
-        <span data-i18n="ad_label">Advertisement</span>
-      </div>
-
-      <div class="home-top">
-        <section class="home-col" aria-labelledby="popular-title">
-          <h2 class="col-title" id="popular-title" data-i18n="popular_heading">Popular guides</h2>
-          <div class="slider popular-slider" id="popular-slider" aria-labelledby="popular-title">
-            <div class="slider-track" id="popular-list" aria-live="polite"></div>
-            <div class="slider-controls">
-              <button type="button" class="slider-btn" id="popular-prev">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
-              </button>
-              <div class="slider-dots" id="popular-dots"></div>
-              <button type="button" class="slider-btn" id="popular-next">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
-              </button>
-            </div>
-          </div>
-        </section>
-
-        <section class="home-col" aria-labelledby="top-title">
-          <h2 class="col-title" id="top-title" data-i18n="top_story_heading">Top story</h2>
-          <div class="slider" id="top-slider" aria-labelledby="top-title">
-            <div class="slider-track" id="top-story" aria-live="polite"></div>
-            <div class="slider-controls">
-              <button type="button" class="slider-btn" id="top-prev">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
-              </button>
-              <div class="slider-dots" id="top-dots"></div>
-              <button type="button" class="slider-btn" id="top-next">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
-              </button>
-            </div>
-          </div>
-        </section>
-
-        <section class="home-col" aria-labelledby="latest-title">
-          <h2 class="col-title" id="latest-title" data-i18n="latest_heading">Latest</h2>
-          <div class="latest-list" id="latest-list"></div>
-        </section>
-      </div>
-
-      <section class="topic-panel" aria-labelledby="topics-title">
-        <h2 class="topic-title" id="topics-title" data-i18n="home_topics">Browse by topic</h2>
-        <ul class="topic-grid" id="topic-grid"></ul>
-      </section>
-
-      <div id="category-sections"></div>
-
-      <aside class="newsletter card" aria-labelledby="newsletter-title">
-        <h2 id="newsletter-title" data-i18n="newsletter_title">One practical insurance tip a week</h2>
-        <p data-i18n="newsletter_text">A short, no-fluff tip every week. Unsubscribe anytime.</p>
-        <form id="newsletter-form" novalidate>
-          <label for="newsletter-email" data-i18n="newsletter_label">Email address</label>
-          <div class="inline-form">
-            <input id="newsletter-email" type="email" autocomplete="email" data-i18n-placeholder="newsletter_placeholder" placeholder="you@example.com">
-            <button type="submit" class="btn btn-accent" data-i18n="newsletter_subscribe">Subscribe</button>
-          </div>
-          <p class="form-msg" id="newsletter-msg" role="status" aria-live="polite"></p>
-        </form>
-      </aside>
-    </section>
-
-    <!-- LESSON LIST -->
-    <section data-view="lessons" aria-labelledby="lessons-title" hidden>
-      <p class="eyebrow" data-i18n="nav_guides">Guides</p>
-      <h1 id="lessons-title" data-i18n="lessons_title">All lessons</h1>
-      <p class="lead" data-i18n="lessons_intro">Short, practical lessons written in plain language.</p>
-
-      <div class="toolbar">
-        <label for="lesson-search" class="sr-only" data-i18n="search_label">Search lessons</label>
-        <input id="lesson-search" type="search" data-i18n-placeholder="search_placeholder" placeholder="Search lessons...">
-        <div class="chips" role="group" aria-label="Filter by topic" id="filter-chips">
-          <button type="button" class="chip is-active" data-cat="all" aria-pressed="true" data-i18n="filter_all">All</button>
-          <button type="button" class="chip" data-cat="health" aria-pressed="false" data-i18n="filter_health">Health</button>
-          <button type="button" class="chip" data-cat="life" aria-pressed="false" data-i18n="filter_life">Life</button>
-          <button type="button" class="chip" data-cat="auto" aria-pressed="false" data-i18n="filter_auto">Auto</button>
-          <button type="button" class="chip" data-cat="home" aria-pressed="false" data-i18n="filter_home">Home</button>
-          <button type="button" class="chip" data-cat="travel" aria-pressed="false" data-i18n="filter_travel">Travel</button>
-          <button type="button" class="chip" data-cat="claims" aria-pressed="false" data-i18n="filter_claims">Claims</button>
-        </div>
-      </div>
-
-      <p class="empty" id="lesson-empty" data-i18n="no_results" hidden>No lessons match your search.</p>
-      <div class="card-grid" id="lesson-list"></div>
-    </section>
-
-    <!-- LESSON DETAIL -->
-    <section data-view="lesson" aria-labelledby="lesson-title-el" hidden>
-      <a class="back-link" href="/lessons" data-i18n="lesson_back">Back to lessons</a>
-      <p class="eyebrow" id="lesson-cat"></p>
-      <h1 id="lesson-title-el"></h1>
-      <p class="meta" id="lesson-meta"></p>
-      <p class="lead" id="lesson-summary"></p>
-      <div class="lesson-body" id="lesson-body"></div>
-      <h2 class="section-title" data-i18n="faq_heading">Frequently asked questions</h2>
-      <div id="lesson-faq"></div>
-    </section>
-
-    <!-- ABOUT -->
-    <section data-view="about" aria-labelledby="about-title" hidden>
-      <p class="eyebrow" data-i18n="nav_about">About</p>
-      <h1 id="about-title" data-i18n="about_title">About InsuranceTutor</h1>
-      <div class="card prose">
-        <h2 data-i18n="about_what_heading">What is InsuranceTutor?</h2>
-        <p data-i18n="about_what_body">InsuranceTutor is a free library of practical insurance lessons.</p>
-        <h2 data-i18n="about_disclaimer_heading">Not insurance advice</h2>
-        <p data-i18n="about_disclaimer_body">InsuranceTutor is an educational resource.</p>
-        <h2 data-i18n="about_privacy_heading">Privacy</h2>
-        <p data-i18n="about_privacy_body">We do not require an account.</p>
-      </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section data-view="contact" aria-labelledby="contact-title" hidden>
-      <p class="eyebrow" data-i18n="nav_contact">Contact</p>
-      <h1 id="contact-title" data-i18n="contact_title">Contact us</h1>
-      <p class="lead" data-i18n="contact_intro">Questions, feedback, or corrections? Send us a message.</p>
-      <form id="contact-form" class="card form-stack" novalidate>
-        <div class="field">
-          <label for="contact-name" data-i18n="contact_name">Name</label>
-          <input id="contact-name" type="text" autocomplete="name" data-i18n-placeholder="contact_name_placeholder" placeholder="Your name">
-          <p class="field-error" data-error-for="contact-name" role="alert"></p>
-        </div>
-        <div class="field">
-          <label for="contact-email" data-i18n="contact_email">Email</label>
-          <input id="contact-email" type="email" autocomplete="email" data-i18n-placeholder="newsletter_placeholder" placeholder="you@example.com">
-          <p class="field-error" data-error-for="contact-email" role="alert"></p>
-        </div>
-        <div class="field">
-          <label for="contact-message" data-i18n="contact_message">Message</label>
-          <textarea id="contact-message" rows="5" data-i18n-placeholder="contact_message_placeholder" placeholder="How can we help?"></textarea>
-          <p class="field-error" data-error-for="contact-message" role="alert"></p>
-        </div>
-        <button type="submit" class="btn btn-primary" data-i18n="contact_send">Send message</button>
-        <p class="form-msg" id="contact-msg" role="status" aria-live="polite"></p>
-        <p class="meta" id="contact-direct"></p>
-      </form>
-    </section>
-
-    <!-- EDITORIAL POLICY -->
-    <section data-view="editorial" aria-labelledby="editorial-title" hidden>
-      <p class="eyebrow" data-i18n="nav_editorial">Editorial Policy</p>
-      <h1 id="editorial-title" data-i18n="editorial_title">Editorial Policy</h1>
-      <p class="lead" data-i18n="editorial_intro">How we research, write, review, and correct the lessons on InsuranceTutor.</p>
-      <div class="card prose">
-        <h2 data-i18n="editorial_purpose_heading">Our purpose</h2>
-        <p data-i18n="editorial_purpose_body">InsuranceTutor explains insurance in plain language so readers can understand their options before they buy coverage or file a claim. We cover health, life, auto, home, and travel insurance, plus practical claim steps.</p>
-        <h2 data-i18n="editorial_sources_heading">Where our information comes from</h2>
-        <p data-i18n="editorial_sources_body">We base lessons on public sources such as state insurance department guidance, consumer protection agencies, and published policy wording. Where rules differ by country or state, we say so. We do not present one rule as universal.</p>
-        <h2 data-i18n="editorial_review_heading">How content is reviewed</h2>
-        <p data-i18n="editorial_review_body">Each lesson is written, checked against its sources, and reviewed for clarity before publication. We update lessons when rules, terms, or widely cited figures change, and each lesson shows the date it was last updated.</p>
-        <h2 data-i18n="editorial_corrections_heading">Corrections</h2>
-        <p data-i18n="editorial_corrections_body">If you spot an error, tell us at hello@insurancetutor.store. We fix confirmed errors as soon as we can and note significant changes on the lesson.</p>
-        <h2 data-i18n="editorial_independence_heading">Independence</h2>
-        <p data-i18n="editorial_independence_body">Our lessons are educational. We do not sell insurance, and we do not accept payment to recommend a specific insurer or product. Advertising, when shown, is kept separate from editorial content.</p>
-      </div>
-    </section>
-
-    <!-- PRIVACY POLICY -->
-    <section data-view="privacy" aria-labelledby="privacy-title" hidden>
-      <p class="eyebrow" data-i18n="nav_privacy">Privacy Policy</p>
-      <h1 id="privacy-title" data-i18n="privacy_title">Privacy Policy</h1>
-      <p class="lead" data-i18n="privacy_intro">What information we collect, why, and how you can control it.</p>
-      <div class="card prose">
-        <h2 data-i18n="privacy_collect_heading">Information we collect</h2>
-        <p data-i18n="privacy_collect_body">InsuranceTutor does not require an account. If you subscribe to the newsletter, we store the email address you enter. If you send a contact message, we receive the name, email, and message you write. We do not ask for policy numbers, medical records, or other sensitive personal data.</p>
-        <h2 data-i18n="privacy_storage_heading">Where data is stored</h2>
-        <p data-i18n="privacy_storage_body">Your newsletter email is saved in the app storage on your device or account, so it can be filled in next time. Contact messages are sent through your own email app, and we do not store them on the site.</p>
-        <h2 data-i18n="privacy_ads_heading">Advertising and cookies</h2>
-        <p data-i18n="privacy_ads_body">Advertising partners, such as Google AdSense, may use cookies or similar technology to show ads and measure performance. You can manage ad personalization in your browser settings and in Google's ad settings.</p>
-        <h2 data-i18n="privacy_rights_heading">Your choices</h2>
-        <p data-i18n="privacy_rights_body">You can clear your saved email from your browser, or ask us to delete any information you sent us by writing to hello@insurancetutor.store.</p>
-        <h2 data-i18n="privacy_changes_heading">Changes to this policy</h2>
-        <p data-i18n="privacy_changes_body">We may update this policy when our practices change. Important changes will be noted on this page.</p>
-      </div>
-    </section>
-
-    <!-- TERMS OF USE -->
-    <section data-view="terms" aria-labelledby="terms-title" hidden>
-      <p class="eyebrow" data-i18n="nav_terms">Terms of Use</p>
-      <h1 id="terms-title" data-i18n="terms_title">Terms of Use</h1>
-      <p class="lead" data-i18n="terms_intro">The rules for using InsuranceTutor.</p>
-      <div class="card prose">
-        <h2 data-i18n="terms_use_heading">Using the site</h2>
-        <p data-i18n="terms_use_body">InsuranceTutor is free to read for personal, non-commercial use. Do not misuse the site, interfere with how it works, or copy large parts of our lessons without permission. You may quote short passages with a link back to the lesson.</p>
-        <h2 data-i18n="terms_info_heading">Information only</h2>
-        <p data-i18n="terms_info_body">Content on this site is general education. It is not insurance, legal, tax, or financial advice, and it does not create a professional relationship. See our Disclaimer for more.</p>
-        <h2 data-i18n="terms_accuracy_heading">Accuracy</h2>
-        <p data-i18n="terms_accuracy_body">We work to keep lessons accurate and current, but insurance rules and products vary and change. We do not guarantee that every detail applies to your situation or is complete.</p>
-        <h2 data-i18n="terms_links_heading">Links to other sites</h2>
-        <p data-i18n="terms_links_body">The site may link to third-party websites. We do not control them and are not responsible for their content or practices.</p>
-        <h2 data-i18n="terms_liability_heading">Limitation of liability</h2>
-        <p data-i18n="terms_liability_body">To the fullest extent the law allows, InsuranceTutor is not liable for losses that result from using or relying on the site. Your use of the site is at your own risk.</p>
-        <h2 data-i18n="terms_changes_heading">Changes</h2>
-        <p data-i18n="terms_changes_body">We may update these terms. Continued use of the site after an update means you accept the revised terms.</p>
-      </div>
-    </section>
-
-    <!-- DISCLAIMER -->
-    <section data-view="disclaimer" aria-labelledby="disclaimer-title" hidden>
-      <p class="eyebrow" data-i18n="nav_disclaimer">Disclaimer</p>
-      <h1 id="disclaimer-title" data-i18n="disclaimer_title">Disclaimer</h1>
-      <p class="lead" data-i18n="disclaimer_intro">Please read this before you make any decision based on our lessons.</p>
-      <div class="card prose">
-        <h2 data-i18n="disclaimer_not_advice_heading">Not professional advice</h2>
-        <p data-i18n="disclaimer_not_advice_body">InsuranceTutor is an educational resource. We are not an insurer, broker, agent, lawyer, or financial adviser. Nothing on this site is a recommendation to buy, keep, or cancel any policy.</p>
-        <h2 data-i18n="disclaimer_policy_heading">Your policy comes first</h2>
-        <p data-i18n="disclaimer_policy_body">Your own policy wording, declarations page, and benefit summary decide what is covered. Read them carefully, and ask your insurer or a licensed professional when something is unclear.</p>
-        <h2 data-i18n="disclaimer_figures_heading">Examples and figures</h2>
-        <p data-i18n="disclaimer_figures_body">Examples, percentages, and costs are simplified for teaching. Real premiums, deductibles, and claim outcomes depend on your location, insurer, policy, and history.</p>
-        <h2 data-i18n="disclaimer_claims_heading">Claims and emergencies</h2>
-        <p data-i18n="disclaimer_claims_body">For an active claim, a dispute, or a medical or legal emergency, contact your insurer or the appropriate authority directly. Do not rely on this site for urgent decisions.</p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="wrap">
-      <nav class="footer-nav" aria-label="Legal">
-        <a href="/editorial" data-nav="editorial" data-i18n="nav_editorial">Editorial Policy</a>
-        <a href="/privacy" data-nav="privacy" data-i18n="nav_privacy">Privacy Policy</a>
-        <a href="/terms" data-nav="terms" data-i18n="nav_terms">Terms of Use</a>
-        <a href="/disclaimer" data-nav="disclaimer" data-i18n="nav_disclaimer">Disclaimer</a>
-      </nav>
-      <p data-i18n="footer_disclaimer">Educational content only. Not insurance advice.</p>
-    </div>
-  </footer>
-
-  <script type="module" src="main.js"></script>
+<header><div class="bar"><a class="logo" href="index.html">📰 Insurance Insight</a><a href="index.html">Home</a><a href="insurance.html">Insurance</a><a href="loans.html">Loans</a><a href="finance.html">Finance</a><a href="about.html">About</a></div></header>
+<main>
+<div class="top"><div><h2 class="sec">Popular Guides</h2><a href="how-health-insurance-works.html" class="tr"><div class="th" style="background:linear-gradient(135deg,#1d4ed8,#60a5fa)">🩺<span class="num">1</span></div><div>How Health Insurance Really Works: Premiums, Deductibles, Copays and Coinsurance</div></a><a href="auto-insurance-coverage-types-explained.html" class="tr"><div class="th" style="background:linear-gradient(135deg,#b45309,#fbbf24)">🚗<span class="num">2</span></div><div>Auto Insurance Coverage Types Explained: What Each Policy Part Pays For</div></a><a href="how-to-build-an-emergency-fund.html" class="tr"><div class="th" style="background:linear-gradient(135deg,#475569,#cbd5e1)">🏦<span class="num">3</span></div><div>How to Build an Emergency Fund From Zero: How Much to Save and Where to Keep It</div></a><a href="apr-vs-interest-rate-reading-loan-offers.html" class="tr"><div class="th" style="background:linear-gradient(135deg,#0e7490,#67e8f9)">💳<span class="num">4</span></div><div>APR vs. Interest Rate: How to Read a Loan Offer and Compare the True Cost</div></a><a href="how-to-file-and-win-an-insurance-claim.html" class="tr"><div class="th" style="background:linear-gradient(135deg,#be123c,#fda4af)">📋<span class="num">5</span></div><div>How to File an Insurance Claim, and What to Do If It Is Denied</div></a></div>
+<div><h2 class="sec">Top Story</h2><a class="hero" href="how-health-insurance-works.html" style="background:linear-gradient(to top,rgba(0,0,0,.8),transparent 65%),linear-gradient(135deg,#1d4ed8,#60a5fa)"><div class="em">🩺</div><span class="tag">Insurance</span><h2>How Health Insurance Really Works: Premiums, Deductibles, Copays and Coinsurance</h2><p>A clear walkthrough of the five numbers that decide what a health plan costs, with a full worked example of a hospital bill.</p><div class="meta">Insurance Insight Editorial Team · Published December 17, 2026 · 9 min read</div></a></div>
+<div><h2 class="sec">Latest</h2><a class="mini" href="mortgage-basics-for-first-time-buyers.html" style="background:linear-gradient(to top,rgba(0,0,0,.8),transparent 70%),linear-gradient(135deg,#15803d,#86efac)"><div class="em">🔑</div><span class="tag">Loans</span><h3>Mortgage Basics for First-Time Buyers: Down Payments, PMI, Closing Costs and Monthly Payments</h3><div class="meta">Insurance Insight Editorial Team · Published December 17, 2026 · 10 min read</div></a><a class="mini" href="how-credit-scores-work-and-how-to-improve-them.html" style="background:linear-gradient(to top,rgba(0,0,0,.8),transparent 70%),linear-gradient(135deg,#1d4ed8,#93c5fd)"><div class="em">📈</div><span class="tag">Finance</span><h3>How Credit Scores Work and How to Improve Yours Step by Step</h3><div class="meta">Insurance Insight Editorial Team · Published December 17, 2026 · 9 min read</div></a></div></div>
+<h2 class="sec">Insurance</h2><div class="grid"><div class="card"><a href="how-health-insurance-works.html"><div class="img" style="background:linear-gradient(135deg,#1d4ed8,#60a5fa)">🩺<span class="tag">Insurance</span></div><div class="tx"><h3>How Health Insurance Really Works: Premiums, Deductibles, Copays and Coinsurance</h3><p>A clear walkthrough of the five numbers that decide what a health plan costs, with a full worked example of a hospital bill.</p><div class="meta">Insurance Insight Editorial Team · Published December 17, 2026 · 9 min read</div></div></a></div><div class="card"><a href="auto-insurance-coverage-types-explained.html"><div class="img" style="background:linear-gradient(135deg,#b45309,#fbbf24)">🚗<span class="tag">Insurance</span></div><div class="tx"><h3>Auto Insurance Coverage Types Explained: What Each Policy Part Pays For</h3><p>Liability, collision, comprehensive, uninsured motorist and more, explained with a real accident example and tips for choosing limits.</p><div class="meta">Insurance Insight Editorial Team · Published December 17, 2026 · 9 min read</div></div></a></div><div class="card"><a href="term-whole-universal-life-insurance-guide.html"><div class="img" style="background:linear-gradient(135deg,#7c3aed,#c4b5fd)">🛡️<span class="tag">Insurance</span></div><div class="tx"><h3>Term, Whole and Universal Life Insurance: How Much You Need and Which Type to Buy</h3><p>A practical guide to life insurance types, how to calculate the amount of coverage your family needs, and when permanent policies make sense.</p><div class="meta">Insurance Insight Editorial Team · Published December 17, 2026 · 9 min read</div></div></a></div><div class="card"><a href="homeowners-vs-renters-insurance-explained.html"><div class="img" style="background:linear-gradient(135deg,#0369a1,#7dd3fc)">🏠<span class="tag">Insurance</span></div><div class="tx"><h3>Homeowners vs. Renters Insurance: What Is Covered, What Is Not, and How to Insure Your Belongings</h3><p>Understand dwelling, personal property, liability and loss-of-use coverage, the difference between replacement cost and actual cash value, and common exclusions.</p><div class="meta">Insurance Insight Editorial Team · Published December 17, 2026 · 9 min read</div></div></a></div><div class="card"><a href="how-to-file-and-win-an-insurance-claim.html"><div class="img" style="background:linear-gradient(135deg,#be123c,#fda4af)">📋<span class="tag">Insurance</span></div><div class="tx"><h3>How to File an Insurance Claim, and What to Do If It Is Denied</h3><p>A step-by-step process for documenting a loss, dealing with adjusters, understanding why claims are denied and appealing a decision.</p><div class="meta">Insurance Insight Editorial Team · Published December 17, 2026 · 9 min read</div></div></a></div></div>
+<h2 class="sec">Loans</h2><div class="grid"><div class="card"><a href="how-loan-interest-works-amortization.html"><div class="img" style="background:linear-gradient(135deg,#0f766e,#5eead4)">🧮<span class="tag">Loans</span></div><div class="tx"><h3>How Loan Interest Really Works: Simple Interest, Compounding and Amortization</h3><p>See exactly where each payment goes, why longer loans cost more, and how extra payments shorten a loan, with full numeric examples.</p><div class="meta">Insurance Insight Editorial Team · Published December 17, 2026 · 9 min read</div></div></a></div><div class="card"><a href="apr-vs-interest-rate-reading-loan-offers.html"><div class="img" style="background:linear-gradient(135deg,#0e7490,#67e8f9)">💳<span class="tag">Loans</span></div><div class="tx"><h3>APR vs. Interest Rate: How to Read a Loan Offer and Compare the True Cost</h3><p>Learn what APR includes and leaves out, how fees change the real cost, and a checklist for comparing loan offers side by side.</p><div class="meta">Insurance Insight Editorial Team · Published December 17, 2026 · 8 min read</div></div></a></div><div class="card"><a href="mortgage-basics-for-first-time-buyers.html"><div class="img" style="background:linear-gradient(135deg,#15803d,#86efac)">🔑<span class="tag">Loans</span></div><div class="tx"><h3>Mortgage Basics for First-Time Buyers: Down Payments, PMI, Closing Costs and Monthly Payments</h3><p>What a home loan really costs beyond the price tag, with payment calculations, down payment trade-offs and a buying-process checklist.</p><div class="meta">Insurance Insight Editorial Team · Published December 17, 2026 · 10 min read</div></div></a></div><div class="card"><a href="debt-consolidation-and-refinancing-when-it-pays.html"><div class="img" style="background:linear-gradient(135deg,#0f766e,#5eead4)">🔄<span class="tag">Loans</span></div><div class="tx"><h3>Debt Consolidation and Refinancing: When It Saves Money and When It Does Not</h3><p>How consolidation loans, balance transfers and refinancing work, with break-even calculations and a checklist to avoid costly mistakes.</p><div class="meta">Insurance Insight Editorial Team · Published December 17, 2026 · 9 min read</div></div></a></div><div class="card"><a href="how-to-spot-predatory-loans-and-scams.html"><div class="img" style="background:linear-gradient(135deg,#b91c1c,#fca5a5)">🚩<span class="tag">Loans</span></div><div class="tx"><h3>How to Spot Predatory Loans and Loan Scams Before You Lose Money</h3><p>Red flags of fake lenders and predatory loan products, how payday and title loans trap borrowers, and what to do if you have been targeted.</p><div class="meta">Insurance Insight Editorial Team · Published December 17, 2026 · 9 min read</div></div></a></div></div>
+<h2 class="sec">Finance</h2><div class="grid"><div class="card"><a href="how-to-build-an-emergency-fund.html"><div class="img" style="background:linear-gradient(135deg,#475569,#cbd5e1)">🏦<span class="tag">Finance</span></div><div class="tx"><h3>How to Build an Emergency Fund From Zero: How Much to Save and Where to Keep It</h3><p>A realistic step-by-step plan to build a starter fund and a full safety net, with target calculations, saving tactics and rules for when to use it.</p><div class="meta">Insurance Insight Editorial Team · Published December 17, 2026 · 9 min read</div></div></a></div><div class="card"><a href="budgeting-methods-that-work.html"><div class="img" style="background:linear-gradient(135deg,#15803d,#86efac)">📒<span class="tag">Finance</span></div><div class="tx"><h3>Budgeting Methods That Work: 50/30/20, Zero-Based, Envelope and Pay-Yourself-First</h3><p>Compare four proven budgeting systems with worked examples, learn how to build your first budget and fix the problems that make budgets fail.</p><div class="meta">Insurance Insight Editorial Team · Published December 17, 2026 · 10 min read</div></div></a></div><div class="card"><a href="how-credit-scores-work-and-how-to-improve-them.html"><div class="img" style="background:linear-gradient(135deg,#1d4ed8,#93c5fd)">📈<span class="tag">Finance</span></div><div class="tx"><h3>How Credit Scores Work and How to Improve Yours Step by Step</h3><p>The five factors behind a credit score, how to read your credit reports, how to fix errors and a practical timeline for raising your score.</p><div class="meta">Insurance Insight Editorial Team · Published December 17, 2026 · 9 min read</div></div></a></div><div class="card"><a href="debt-snowball-vs-avalanche-payoff-plan.html"><div class="img" style="background:linear-gradient(135deg,#7c2d12,#fdba74)">⛰️<span class="tag">Finance</span></div><div class="tx"><h3>Debt Snowball vs. Debt Avalanche: Choosing the Right Payoff Plan</h3><p>Compare the two most popular debt payoff strategies with a month-by-month example, and learn how to stick with a plan until you are debt-free.</p><div class="meta">Insurance Insight Editorial Team · Published December 17, 2026 · 9 min read</div></div></a></div><div class="card"><a href="build-a-personal-financial-plan-in-one-weekend.html"><div class="img" style="background:linear-gradient(135deg,#0f766e,#99f6e4)">🗺️<span class="tag">Finance</span></div><div class="tx"><h3>How to Build a Personal Financial Plan in One Weekend</h3><p>A practical two-day process to measure your net worth, set goals, protect yourself with the right insurance and automate saving and investing.</p><div class="meta">Insurance Insight Editorial Team · Published December 17, 2026 · 10 min read</div></div></a></div></div>
+</main>
+<footer>
+<p><a href="about.html">About</a><a href="editorial-policy.html">Editorial Policy</a><a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="disclaimer.html">Disclaimer</a><a href="contact.html">Contact</a></p>
+<p>© 2026 Insurance Insight. Educational content only – not financial, legal or insurance advice.</p>
+</footer>
 </body>
 </html>
